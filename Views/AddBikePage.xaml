@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MotoMinder.ViewModels"
+             x:Class="MotoMinder.Views.AddBikePage"
+             x:DataType="vm:AddBikeViewModel"
+             Title="{Binding Title}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20,16,20,32" Spacing="16">
+
+            <VerticalStackLayout Spacing="4">
+                <Label Text="{Binding Title}" Style="{StaticResource Display}" />
+                <Label Text="Pick your bike so we can load its factory service schedule." Style="{StaticResource Muted}" />
+            </VerticalStackLayout>
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="14">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Nickname (optional)" Style="{StaticResource SectionTitle}" />
+                        <Entry Placeholder="e.g. Red Rocket" Text="{Binding Nickname}" />
+                    </VerticalStackLayout>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <VerticalStackLayout Grid.Column="0" Spacing="6">
+                            <Label Text="Brand" Style="{StaticResource SectionTitle}" />
+                            <Picker Title="Select brand"
+                                    ItemsSource="{Binding Brands}"
+                                    SelectedItem="{Binding SelectedBrand}" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1" Spacing="6">
+                            <Label Text="Model" Style="{StaticResource SectionTitle}" />
+                            <Picker Title="Select model"
+                                    ItemsSource="{Binding Models}"
+                                    SelectedItem="{Binding SelectedModel}" />
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <VerticalStackLayout Spacing="10" IsVisible="{Binding IsCustomBrand}">
+                        <Border Style="{StaticResource WarnChip}" HorizontalOptions="Start">
+                            <Label Text="Custom bike" FontSize="11" FontAttributes="Bold" TextColor="#B45309" />
+                        </Border>
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                            <VerticalStackLayout Grid.Column="0" Spacing="6">
+                                <Label Text="Brand name" Style="{StaticResource SectionTitle}" />
+                                <Entry Placeholder="e.g. Kymco" Text="{Binding CustomBrand}" />
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="1" Spacing="6">
+                                <Label Text="Model name" Style="{StaticResource SectionTitle}" />
+                                <Entry Placeholder="e.g. K-Rider 150" Text="{Binding CustomModel}" />
+                            </VerticalStackLayout>
+                        </Grid>
+                        <Label Text="Pick the closest category below so we can apply appropriate generic intervals."
+                               FontSize="12" Style="{StaticResource Muted}" />
+                    </VerticalStackLayout>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <VerticalStackLayout Grid.Column="0" Spacing="6">
+                            <Label Text="Year" Style="{StaticResource SectionTitle}" />
+                            <Entry Placeholder="2024" Keyboard="Numeric" Text="{Binding Year}" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1" Spacing="6">
+                            <Label Text="Drive" Style="{StaticResource SectionTitle}" />
+                            <Picker ItemsSource="{Binding DriveTypes}" SelectedItem="{Binding SelectedDriveType}" />
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <VerticalStackLayout Grid.Column="0" Spacing="6">
+                            <Label Text="Category" Style="{StaticResource SectionTitle}" />
+                            <Picker ItemsSource="{Binding Categories}" SelectedItem="{Binding SelectedCategory}" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1" Spacing="6">
+                            <Label Text="Tracking" Style="{StaticResource SectionTitle}" />
+                            <Picker ItemsSource="{Binding TrackingModes}" SelectedItem="{Binding SelectedTrackingMode}" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="14">
+                    <Label Text="Odometer &amp; ownership" Style="{StaticResource SubHeadline}" />
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <VerticalStackLayout Grid.Column="0" Spacing="6" IsVisible="{Binding UsesHours, Converter={StaticResource InvertBool}}">
+                            <Label Text="Current mileage (km)" Style="{StaticResource SectionTitle}" />
+                            <Entry Placeholder="12000" Keyboard="Numeric" Text="{Binding CurrentMileageKm}" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="0" Spacing="6" IsVisible="{Binding UsesHours}">
+                            <Label Text="Engine hours" Style="{StaticResource SectionTitle}" />
+                            <Entry Placeholder="45" Keyboard="Numeric" Text="{Binding CurrentEngineHours}" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1" Spacing="6">
+                            <Label Text="Purchased" Style="{StaticResource SectionTitle}" />
+                            <DatePicker Date="{Binding PurchaseDate}" />
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Plate number (optional)" Style="{StaticResource SectionTitle}" />
+                        <Entry Placeholder="ABC 1234" Text="{Binding PlateNumber}" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Notes (optional)" Style="{StaticResource SectionTitle}" />
+                        <Editor Placeholder="Mods, tire brand, oil weight..." AutoSize="TextChanges" Text="{Binding Notes}" HeightRequest="80" />
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Button Grid.Column="0" Text="Cancel" Style="{StaticResource SecondaryButton}" Command="{Binding CancelCommand}" />
+                <Button Grid.Column="1" Text="Save" Command="{Binding SaveCommand}" />
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

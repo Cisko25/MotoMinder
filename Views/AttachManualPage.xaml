@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MotoMinder.ViewModels"
+             x:Class="MotoMinder.Views.AttachManualPage"
+             x:DataType="vm:AttachManualViewModel"
+             Title="{Binding Title}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20,16,20,32" Spacing="16">
+
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Attach manual" Style="{StaticResource Display}" />
+                <Label Text="{Binding Bike.DisplayName, StringFormat='Add a service manual, owner\u2019s manual, or wiring diagram for {0}.'}" Style="{StaticResource Muted}" />
+            </VerticalStackLayout>
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="14">
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                        <Border Grid.Column="0"
+                                WidthRequest="52" HeightRequest="52"
+                                StrokeShape="RoundRectangle 14"
+                                Background="{AppThemeBinding Light={StaticResource SurfaceAlt}, Dark={StaticResource SurfaceDarkAlt}}"
+                                Stroke="Transparent"
+                                Padding="0">
+                            <Image Source="mm_manual.png" WidthRequest="28" HeightRequest="28" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                        <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                            <Label Text="{Binding PickedFileName, FallbackValue='No file chosen yet'}" FontFamily="OpenSansSemibold" FontSize="15" />
+                            <Label Text="{Binding PickedFileSize, FallbackValue='PDF, image, TXT, or EPUB'}" Style="{StaticResource Muted}" />
+                        </VerticalStackLayout>
+                        <Button Grid.Column="2" Text="Choose file" Style="{StaticResource GhostButton}" Command="{Binding PickFileCommand}" VerticalOptions="Center" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource Card}" IsVisible="{Binding HasFilePicked}">
+                <VerticalStackLayout Spacing="14">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Title" Style="{StaticResource SectionTitle}" />
+                        <Entry Placeholder="e.g. MT-07 Owner's Manual (EN)" Text="{Binding ManualTitle}" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Kind" Style="{StaticResource SectionTitle}" />
+                        <Picker ItemsSource="{Binding Kinds}" SelectedItem="{Binding SelectedKind}" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Notes (optional)" Style="{StaticResource SectionTitle}" />
+                        <Editor Placeholder="Chapter references, torque tables you want to remember..." AutoSize="TextChanges" HeightRequest="80" Text="{Binding Notes}" />
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Button Grid.Column="0" Text="Cancel" Style="{StaticResource SecondaryButton}" Command="{Binding CancelCommand}" />
+                <Button Grid.Column="1" Text="Save manual" Command="{Binding SaveCommand}" IsEnabled="{Binding HasFilePicked}" />
+            </Grid>
+
+            <Label Text="Files are stored locally in the app's private storage. They stay on this device only." Style="{StaticResource Muted}" HorizontalTextAlignment="Center" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

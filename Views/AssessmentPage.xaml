@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MotoMinder.ViewModels"
+             x:Class="MotoMinder.Views.AssessmentPage"
+             x:DataType="vm:AssessmentViewModel"
+             Title="{Binding Title}">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <VerticalStackLayout Grid.Row="0" Padding="20,16,20,8" Spacing="6">
+            <Label Text="Initial assessment" Style="{StaticResource Display}" />
+            <Label Style="{StaticResource Muted}">
+                <Label.FormattedText>
+                    <FormattedString>
+                        <Span Text="For each service, tell us if you already know when it was last done on " />
+                        <Span Text="{Binding Bike.DisplayName, FallbackValue='this bike'}" FontAttributes="Bold" />
+                        <Span Text=". Anything you leave off will be treated as never-done and will show up as overdue." />
+                    </FormattedString>
+                </Label.FormattedText>
+            </Label>
+
+            <Border Style="{StaticResource Card}" Padding="14" Margin="0,8,0,0">
+                <VerticalStackLayout Spacing="8">
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="Don't remember every detail?" FontFamily="OpenSansSemibold" FontSize="14" />
+                        <Label Text="Guess for me back-solves the last service for each item, assuming the previous owner followed the factory schedule. Review the guessed rows before saving."
+                               Style="{StaticResource Muted}" FontSize="12" />
+                    </VerticalStackLayout>
+
+                    <FlexLayout Direction="Row" Wrap="Wrap" JustifyContent="Start" AlignItems="Center">
+                        <Border Style="{StaticResource Chip}" Margin="0,0,6,6">
+                            <Label FontSize="11" FontAttributes="Bold">
+                                <Label.FormattedText>
+                                    <FormattedString>
+                                        <Span Text="{Binding KnownCount}" />
+                                        <Span Text=" of " />
+                                        <Span Text="{Binding TotalCount}" />
+                                        <Span Text=" answered" />
+                                    </FormattedString>
+                                </Label.FormattedText>
+                            </Label>
+                        </Border>
+
+                        <Button Text="Guess for me" Command="{Binding GuessAllCommand}" Style="{StaticResource GhostButton}" FontSize="12" Padding="10,6" Margin="0,0,6,6" />
+                        <Button Text="Undo guess" Command="{Binding UndoGuessCommand}" Style="{StaticResource GhostButton}" FontSize="12" Padding="10,6" Margin="0,0,6,6" IsVisible="{Binding CanUndoGuess}" />
+                        <Button Text="Clear all" Command="{Binding ClearGuessesCommand}" Style="{StaticResource GhostButton}" FontSize="12" Padding="10,6" Margin="0,0,6,6" />
+                    </FlexLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource WarnChip}" HorizontalOptions="Start" IsVisible="{Binding HasGuessed}">
+                <Label FontSize="11" FontAttributes="Bold">
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <Span Text="{Binding GuessedCount}" />
+                            <Span Text=" row(s) are guessed — please review" />
+                        </FormattedString>
+                    </Label.FormattedText>
+                </Label>
+            </Border>
+        </VerticalStackLayout>
+
+        <ScrollView Grid.Row="1">
+            <CollectionView ItemsSource="{Binding Rows}" SelectionMode="None" Margin="16,8,16,8">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="vm:AssessmentRowViewModel">
+                        <Border Style="{StaticResource Card}" Padding="14">
+                            <VerticalStackLayout Spacing="10">
+
+                                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                                    <Border Grid.Column="0"
+                                            WidthRequest="44" HeightRequest="44"
+                                            StrokeShape="RoundRectangle 12"
+                                            Background="{AppThemeBinding Light={StaticResource SurfaceAlt}, Dark={StaticResource SurfaceDarkAlt}}"
+                                            Stroke="Transparent"
+                                            Padding="0">
+                                        <Image Source="{Binding IconAsset}" WidthRequest="24" HeightRequest="24" HorizontalOptions="Center" VerticalOptions="Center" />
+                                    </Border>
+                                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                                        <HorizontalStackLayout Spacing="6">
+                                            <Label Text="{Binding Title}" FontFamily="OpenSansSemibold" FontSize="15" VerticalOptions="Center" />
+                                            <Border Style="{StaticResource WarnChip}" IsVisible="{Binding IsGuessed}" VerticalOptions="Center">
+                                                <Label Text="Guessed" FontSize="10" FontAttributes="Bold" />
+                                            </Border>
+                                        </HorizontalStackLayout>
+                                        <Label Text="{Binding IntervalDescription}" Style="{StaticResource Muted}" />
+                                    </VerticalStackLayout>
+                                    <Switch Grid.Column="2" IsToggled="{Binding IsKnown}" VerticalOptions="Center" />
+                                </Grid>
+
+                                <HorizontalStackLayout Spacing="6">
+                                    <Button Text="Done today"
+                                            Style="{StaticResource GhostButton}"
+                                            FontSize="12"
+                                            Padding="10,4"
+                                            Command="{Binding MarkDoneTodayCommand}" />
+                                </HorizontalStackLayout>
+
+                                <Grid IsVisible="{Binding IsKnown}" ColumnDefinitions="*,*" ColumnSpacing="10">
+                                    <VerticalStackLayout Grid.Column="0" Spacing="4">
+                                        <Label Text="Last done on" Style="{StaticResource SectionTitle}" />
+                                        <DatePicker Date="{Binding LastDoneOn}" />
+                                    </VerticalStackLayout>
+                                    <VerticalStackLayout Grid.Column="1" Spacing="4">
+                                        <Label Text="{Binding UsageLabel}" Style="{StaticResource SectionTitle}" />
+                                        <Entry Keyboard="Numeric" Text="{Binding LastDoneAtKm}" IsVisible="{Binding UsesHours, Converter={StaticResource InvertBool}}" />
+                                        <Entry Keyboard="Numeric" Text="{Binding LastDoneAtHours}" IsVisible="{Binding UsesHours}" />
+                                    </VerticalStackLayout>
+                                </Grid>
+
+                                <Label Text="{Binding Notes}"
+                                       FontSize="12"
+                                       Style="{StaticResource Muted}"
+                                       IsVisible="{Binding Notes, Converter={StaticResource NotEmpty}}" />
+
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </ScrollView>
+
+        <Border Grid.Row="2"
+                Background="{AppThemeBinding Light={StaticResource Surface}, Dark={StaticResource SurfaceDarkCard}}"
+                Stroke="{AppThemeBinding Light={StaticResource Border}, Dark={StaticResource BorderDark}}"
+                StrokeThickness="1"
+                StrokeShape="Rectangle"
+                Padding="16">
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Button Grid.Column="0" Text="Skip for now" Style="{StaticResource SecondaryButton}" Command="{Binding SkipCommand}" />
+                <Button Grid.Column="1" Text="Save assessment" Command="{Binding SaveCommand}" />
+            </Grid>
+        </Border>
+
+    </Grid>
+</ContentPage>

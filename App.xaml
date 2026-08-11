@@ -1,0 +1,22 @@
+<?xml version = "1.0" encoding = "UTF-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:conv="clr-namespace:MotoMinder.Converters"
+             x:Class="MotoMinder.App">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Resources/Styles/Colors.xaml" />
+                <ResourceDictionary Source="Resources/Styles/Styles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <conv:StatusToColorConverter x:Key="StatusToColor" />
+            <conv:StatusToBackgroundConverter x:Key="StatusToBackground" />
+            <conv:GreaterThanZeroConverter x:Key="GreaterThanZero" />
+            <conv:InvertedBoolConverter x:Key="InvertBool" />
+            <conv:NotEmptyStringConverter x:Key="NotEmpty" />
+            <conv:NullableDateToStringConverter x:Key="DateFormat" />
+            <conv:KmFormatConverter x:Key="KmFormat" />
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

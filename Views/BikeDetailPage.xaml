@@ -1,0 +1,397 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MotoMinder.ViewModels"
+             xmlns:models="clr-namespace:MotoMinder.Models"
+             xmlns:behaviors="clr-namespace:MotoMinder.Behaviors"
+             x:Class="MotoMinder.Views.BikeDetailPage"
+             x:DataType="vm:BikeDetailViewModel"
+             Title="{Binding Bike.DisplayName, FallbackValue='Motorcycle'}">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Edit" Command="{Binding EditBikeCommand}" IconImageSource="mm_wrench.png" />
+    </ContentPage.ToolbarItems>
+
+    <Grid>
+
+        <Image Source="mm_backdrop.png"
+               Aspect="AspectFill"
+               HorizontalOptions="Fill"
+               VerticalOptions="Fill"
+               Opacity="0.85"
+               InputTransparent="True" />
+
+        <RefreshView Command="{Binding LoadCommand}" IsRefreshing="{Binding IsBusy}">
+            <ScrollView>
+                <VerticalStackLayout Padding="16,12,16,32" Spacing="16">
+
+                <Border x:Name="HeroCard"
+                        StrokeShape="RoundRectangle 22"
+                        Stroke="Transparent"
+                        BackgroundColor="#0F172A"
+                        Padding="0">
+                    <Border.Behaviors>
+                        <behaviors:FadeInBehavior Delay="0" Duration="520" OffsetY="22" />
+                    </Border.Behaviors>
+                    <Grid IsClippedToBounds="True">
+                        <BoxView x:Name="DetailCircleRose"
+                                 Color="#9F1239"
+                                 WidthRequest="220" HeightRequest="220"
+                                 CornerRadius="110"
+                                 Opacity="0.24"
+                                 HorizontalOptions="End"
+                                 VerticalOptions="Start"
+                                 TranslationX="80" TranslationY="-80"
+                                 InputTransparent="True" />
+
+                        <Border x:Name="DetailShine"
+                                WidthRequest="44"
+                                HeightRequest="220"
+                                BackgroundColor="#1EFFFFFF"
+                                Stroke="Transparent"
+                                StrokeShape="RoundRectangle 10"
+                                Rotation="18"
+                                Opacity="0.32"
+                                InputTransparent="True"
+                                HorizontalOptions="Start"
+                                VerticalOptions="Center">
+                            <Border.Behaviors>
+                                <behaviors:ShineSweepBehavior StartX="-240" EndX="820" Duration="1800" RestFraction="0.75" />
+                            </Border.Behaviors>
+                        </Border>
+
+                        <VerticalStackLayout x:Name="DetailInner" Padding="24" Spacing="20" HorizontalOptions="Fill">
+
+                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="16">
+                                <Border x:Name="BikeIconTile"
+                                        Grid.Column="0"
+                                        WidthRequest="96" HeightRequest="96"
+                                        StrokeShape="RoundRectangle 20"
+                                        BackgroundColor="#1E293B"
+                                        Stroke="Transparent"
+                                        Padding="0"
+                                        VerticalOptions="Start">
+                                    <Image x:Name="BikeIconImage"
+                                           Source="{Binding BikeIconLight}"
+                                           WidthRequest="72" HeightRequest="72"
+                                           HorizontalOptions="Center" VerticalOptions="Center">
+                                        <Image.Behaviors>
+                                            <behaviors:FloatBehavior Amplitude="4" Duration="2600" />
+                                        </Image.Behaviors>
+                                    </Image>
+                                </Border>
+                                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="4" HorizontalOptions="Fill">
+                                    <Label x:Name="DetailTitle"
+                                           Text="{Binding Bike.DisplayName}"
+                                           FontFamily="Racing"
+                                           FontSize="28"
+                                           CharacterSpacing="1"
+                                           TextColor="#F8FAFC"
+                                           LineBreakMode="WordWrap"
+                                           MaxLines="2" />
+                                    <Label x:Name="DetailSubtitle"
+                                           Text="{Binding Bike.SubtitleLine}"
+                                           FontFamily="Rajdhani"
+                                           FontSize="14"
+                                           TextColor="#94A3B8"
+                                           LineBreakMode="WordWrap"
+                                           MaxLines="2" />
+                                    <FlexLayout Direction="Row" Wrap="Wrap" JustifyContent="Start" AlignItems="Center" Margin="0,6,0,0">
+                                        <Border BackgroundColor="#1E293B" Stroke="Transparent" StrokeShape="RoundRectangle 999" Padding="10,4" Margin="0,0,6,6">
+                                            <Label Text="{Binding Bike.Category}" FontFamily="RajdhaniSemi" FontSize="10" CharacterSpacing="1" TextColor="#F8FAFC" />
+                                        </Border>
+                                        <Border BackgroundColor="#1E293B" Stroke="Transparent" StrokeShape="RoundRectangle 999" Padding="10,4" Margin="0,0,6,6">
+                                            <Label Text="{Binding Bike.DriveType}" FontFamily="RajdhaniSemi" FontSize="10" CharacterSpacing="1" TextColor="#F8FAFC" />
+                                        </Border>
+                                        <Border BackgroundColor="#7F1D1D" Stroke="Transparent" StrokeShape="RoundRectangle 999" Padding="10,4" Margin="0,0,6,6">
+                                            <Label Text="{Binding UsageLabel}" FontFamily="RajdhaniSemi" FontSize="10" CharacterSpacing="1" TextColor="#FCA5A5" />
+                                        </Border>
+                                    </FlexLayout>
+                                </VerticalStackLayout>
+                            </Grid>
+
+                            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                                <VerticalStackLayout x:Name="MetricOverdue" Grid.Column="0" Spacing="2">
+                                    <Label Text="Overdue" FontFamily="RajdhaniSemi" FontSize="10" CharacterSpacing="3" TextTransform="Uppercase" TextColor="#FCA5A5" />
+                                    <Label FontFamily="Orbitron" FontAttributes="Bold" FontSize="30" TextColor="#F87171">
+                                        <Label.Behaviors>
+                                            <behaviors:CountUpBehavior Target="{Binding OverdueCount}" Duration="1000" Delay="120" />
+                                        </Label.Behaviors>
+                                    </Label>
+                                </VerticalStackLayout>
+                                <VerticalStackLayout x:Name="MetricDueSoon" Grid.Column="1" Spacing="2">
+                                    <Label Text="Due soon" FontFamily="RajdhaniSemi" FontSize="10" CharacterSpacing="3" TextTransform="Uppercase" TextColor="#FDE68A" />
+                                    <Label FontFamily="Orbitron" FontAttributes="Bold" FontSize="30" TextColor="#FBBF24">
+                                        <Label.Behaviors>
+                                            <behaviors:CountUpBehavior Target="{Binding DueSoonCount}" Duration="1100" Delay="220" />
+                                        </Label.Behaviors>
+                                    </Label>
+                                </VerticalStackLayout>
+                                <VerticalStackLayout x:Name="MetricOnTrack" Grid.Column="2" Spacing="2">
+                                    <Label Text="On track" FontFamily="RajdhaniSemi" FontSize="10" CharacterSpacing="3" TextTransform="Uppercase" TextColor="#86EFAC" />
+                                    <Label FontFamily="Orbitron" FontAttributes="Bold" FontSize="30" TextColor="#4ADE80">
+                                        <Label.Behaviors>
+                                            <behaviors:CountUpBehavior Target="{Binding OnTrackCount}" Duration="1200" Delay="320" />
+                                        </Label.Behaviors>
+                                    </Label>
+                                </VerticalStackLayout>
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="{Binding UsageFieldLabel}" Style="{StaticResource SubHeadline}" />
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                            <Entry Grid.Column="0"
+                                   Placeholder="km"
+                                   Keyboard="Numeric"
+                                   Text="{Binding NewMileage}"
+                                   IsVisible="{Binding UsesHours, Converter={StaticResource InvertBool}}" />
+                            <Entry Grid.Column="0"
+                                   Placeholder="hours"
+                                   Keyboard="Numeric"
+                                   Text="{Binding NewEngineHours}"
+                                   IsVisible="{Binding UsesHours}" />
+                            <Button Grid.Column="1" Text="Save" Command="{Binding UpdateUsageCommand}" />
+                        </Grid>
+                        <Label Text="Keep this current so upcoming services stay accurate." Style="{StaticResource Muted}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                        <Border Grid.Column="0"
+                                WidthRequest="44" HeightRequest="44"
+                                StrokeShape="RoundRectangle 12"
+                                Background="{AppThemeBinding Light={StaticResource SurfaceAlt}, Dark={StaticResource SurfaceDarkAlt}}"
+                                Stroke="Transparent"
+                                Padding="0">
+                            <Image Source="mm_history.png" WidthRequest="24" HeightRequest="24" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                        <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                            <Label Text="Assess past services" FontFamily="OpenSansSemibold" FontSize="15" />
+                            <Label Text="Log the last time each service was done to fix inaccurate reminders." Style="{StaticResource Muted}" />
+                        </VerticalStackLayout>
+                        <Button Grid.Column="2" Text="Open" Style="{StaticResource GhostButton}" Command="{Binding RunAssessmentCommand}" VerticalOptions="Center" />
+                    </Grid>
+                </Border>
+
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="Maintenance schedule" Style="{StaticResource SectionTitle}" VerticalOptions="Center" />
+                    <Button Grid.Column="1"
+                            Text="+ Log service"
+                            Style="{StaticResource GhostButton}"
+                            Command="{Binding LogServiceCommand}" />
+                </Grid>
+
+                <CollectionView ItemsSource="{Binding Schedule}" SelectionMode="None">
+                    <CollectionView.ItemsLayout>
+                        <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
+                    </CollectionView.ItemsLayout>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:ScheduleItem">
+                            <Border Style="{StaticResource Card}" Padding="14">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:BikeDetailViewModel}}, Path=LogServiceCommand}"
+                                        CommandParameter="{Binding .}" />
+                                </Border.GestureRecognizers>
+                                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+
+                                    <Border Grid.Column="0"
+                                            WidthRequest="44" HeightRequest="44"
+                                            StrokeShape="RoundRectangle 12"
+                                            Background="{AppThemeBinding Light={StaticResource SurfaceAlt}, Dark={StaticResource SurfaceDarkAlt}}"
+                                            Stroke="Transparent"
+                                            Padding="0">
+                                        <Image Source="{Binding IconAsset}" WidthRequest="24" HeightRequest="24" HorizontalOptions="Center" VerticalOptions="Center" />
+                                    </Border>
+
+                                    <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                        <Label Text="{Binding Title}" FontFamily="OpenSansSemibold" FontSize="15" />
+                                        <Label Text="{Binding IntervalDescription}" Style="{StaticResource Muted}" />
+                                        <Label Text="{Binding DueSummary}" FontSize="12" FontAttributes="Bold"
+                                               TextColor="{Binding Status, Converter={StaticResource StatusToColor}}" />
+                                    </VerticalStackLayout>
+
+                                    <Border Grid.Column="2"
+                                            VerticalOptions="Center"
+                                            Background="{Binding Status, Converter={StaticResource StatusToBackground}}"
+                                            Stroke="Transparent"
+                                            StrokeShape="RoundRectangle 999"
+                                            Padding="10,4">
+                                        <Label Text="{Binding StatusLabel}"
+                                               FontSize="10"
+                                               CharacterSpacing="1"
+                                               FontAttributes="Bold"
+                                               TextColor="{Binding Status, Converter={StaticResource StatusToColor}}" />
+                                    </Border>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="Service manuals" Style="{StaticResource SectionTitle}" VerticalOptions="Center" />
+                    <Button Grid.Column="1"
+                            Text="+ Attach"
+                            Style="{StaticResource GhostButton}"
+                            Command="{Binding AttachManualCommand}" />
+                </Grid>
+
+                <Border Style="{StaticResource Card}" IsVisible="{Binding HasManuals, Converter={StaticResource InvertBool}}">
+                    <VerticalStackLayout Spacing="8">
+                        <Image Source="mm_manual.png" WidthRequest="36" HeightRequest="36" HorizontalOptions="Center" />
+                        <Label Text="Attach the owner's manual, service manual, or wiring diagram PDFs so they open with one tap." HorizontalTextAlignment="Center" Style="{StaticResource Muted}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <CollectionView ItemsSource="{Binding Manuals}" SelectionMode="None" IsVisible="{Binding HasManuals}">
+                    <CollectionView.ItemsLayout>
+                        <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
+                    </CollectionView.ItemsLayout>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:ServiceManual">
+                            <Border Style="{StaticResource Card}" Padding="14">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:BikeDetailViewModel}}, Path=OpenManualCommand}"
+                                        CommandParameter="{Binding .}" />
+                                </Border.GestureRecognizers>
+                                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+
+                                    <Border Grid.Column="0"
+                                            WidthRequest="44" HeightRequest="44"
+                                            StrokeShape="RoundRectangle 12"
+                                            Background="{AppThemeBinding Light={StaticResource SurfaceAlt}, Dark={StaticResource SurfaceDarkAlt}}"
+                                            Stroke="Transparent"
+                                            Padding="0">
+                                        <Image Source="mm_manual.png" WidthRequest="24" HeightRequest="24" HorizontalOptions="Center" VerticalOptions="Center" />
+                                    </Border>
+
+                                    <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                        <Label Text="{Binding Title}" FontFamily="OpenSansSemibold" FontSize="15" />
+                                        <Label Style="{StaticResource Muted}">
+                                            <Label.FormattedText>
+                                                <FormattedString>
+                                                    <Span Text="{Binding KindDisplay}" />
+                                                    <Span Text=" \u00B7 " />
+                                                    <Span Text="{Binding FileSizeDisplay}" />
+                                                    <Span Text=" \u00B7 " />
+                                                    <Span Text="{Binding FileName}" />
+                                                </FormattedString>
+                                            </Label.FormattedText>
+                                        </Label>
+                                        <Label Text="{Binding Notes}" FontSize="12" IsVisible="{Binding Notes, Converter={StaticResource NotEmpty}}" />
+                                    </VerticalStackLayout>
+
+                                    <VerticalStackLayout Grid.Column="2" VerticalOptions="Center" Spacing="0">
+                                        <Button Text="Open"
+                                                Style="{StaticResource GhostButton}"
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:BikeDetailViewModel}}, Path=OpenManualCommand}"
+                                                CommandParameter="{Binding .}" />
+                                        <Button Text="Remove"
+                                                Style="{StaticResource GhostButton}"
+                                                TextColor="#E11D48"
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:BikeDetailViewModel}}, Path=DeleteManualCommand}"
+                                                CommandParameter="{Binding .}" />
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="Custom reminders" Style="{StaticResource SectionTitle}" VerticalOptions="Center" />
+                    <Button Grid.Column="1"
+                            Text="+ Add"
+                            Style="{StaticResource GhostButton}"
+                            Command="{Binding AddCustomReminderCommand}" />
+                </Grid>
+
+                <Border Style="{StaticResource Card}" IsVisible="{Binding HasCustomReminders, Converter={StaticResource InvertBool}}">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Add your own reminders for anything the built-in schedule doesn't cover." Style="{StaticResource Muted}" HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <CollectionView ItemsSource="{Binding CustomReminders}" SelectionMode="None" IsVisible="{Binding HasCustomReminders}">
+                    <CollectionView.ItemsLayout>
+                        <LinearItemsLayout Orientation="Vertical" ItemSpacing="8" />
+                    </CollectionView.ItemsLayout>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:CustomReminder">
+                            <Border Style="{StaticResource Card}" Padding="14">
+                                <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                                    <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                        <Label Text="{Binding Title}" FontFamily="OpenSansSemibold" FontSize="14" />
+                                        <Label Text="{Binding Notes}" FontSize="12" Style="{StaticResource Muted}" IsVisible="{Binding Notes, Converter={StaticResource NotEmpty}}" />
+                                    </VerticalStackLayout>
+                                    <Button Grid.Column="1" Text="Edit"
+                                            Style="{StaticResource GhostButton}"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:BikeDetailViewModel}}, Path=EditCustomReminderCommand}"
+                                            CommandParameter="{Binding .}" />
+                                    <Button Grid.Column="2" Text="Remove"
+                                            Style="{StaticResource GhostButton}"
+                                            TextColor="#E11D48"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:BikeDetailViewModel}}, Path=DeleteCustomReminderCommand}"
+                                            CommandParameter="{Binding .}" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="History" Style="{StaticResource SectionTitle}" VerticalOptions="Center" />
+                </Grid>
+
+                <Border Style="{StaticResource Card}" IsVisible="{Binding HasHistory, Converter={StaticResource InvertBool}}">
+                    <VerticalStackLayout Spacing="8">
+                        <Image Source="mm_history.png" WidthRequest="36" HeightRequest="36" HorizontalOptions="Center" />
+                        <Label Text="No service logged yet." HorizontalTextAlignment="Center" Style="{StaticResource Muted}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <CollectionView ItemsSource="{Binding History}" SelectionMode="None" IsVisible="{Binding HasHistory}">
+                    <CollectionView.ItemsLayout>
+                        <LinearItemsLayout Orientation="Vertical" ItemSpacing="8" />
+                    </CollectionView.ItemsLayout>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:ServiceLog">
+                            <Border Style="{StaticResource Card}" Padding="14">
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                    <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                        <Label Text="{Binding Category}" FontFamily="OpenSansSemibold" FontSize="14" />
+                                        <Label Text="{Binding CustomTitle}" FontSize="12" Style="{StaticResource Muted}" IsVisible="{Binding CustomTitle, Converter={StaticResource NotEmpty}}" />
+                                        <Label Text="{Binding PerformedOn, Converter={StaticResource DateFormat}}" Style="{StaticResource Muted}" />
+                                        <Label Text="{Binding OdometerKm, Converter={StaticResource KmFormat}}" Style="{StaticResource Muted}" />
+                                        <Label Text="{Binding Notes}" FontSize="12" IsVisible="{Binding Notes, Converter={StaticResource NotEmpty}}" />
+                                    </VerticalStackLayout>
+                                    <Button Grid.Column="1"
+                                            Text="Remove"
+                                            Style="{StaticResource GhostButton}"
+                                            TextColor="#E11D48"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:BikeDetailViewModel}}, Path=DeleteLogCommand}"
+                                            CommandParameter="{Binding .}" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <Button Text="Delete this bike"
+                        Style="{StaticResource SecondaryButton}"
+                        TextColor="#E11D48"
+                        Command="{Binding DeleteBikeCommand}"
+                        Margin="0,8,0,0" />
+
+                </VerticalStackLayout>
+            </ScrollView>
+        </RefreshView>
+    </Grid>
+</ContentPage>

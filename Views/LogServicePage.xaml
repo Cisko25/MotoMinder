@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MotoMinder.ViewModels"
+             x:Class="MotoMinder.Views.LogServicePage"
+             x:DataType="vm:LogServiceViewModel"
+             Title="Log service">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20,16,20,32" Spacing="16">
+
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Log service" Style="{StaticResource Display}" />
+                <Label Text="{Binding Bike.DisplayName, StringFormat='Recording work on {0}'}" Style="{StaticResource Muted}" />
+            </VerticalStackLayout>
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="14">
+                    <VerticalStackLayout Spacing="6" IsVisible="{Binding IsCustom, Converter={StaticResource InvertBool}}">
+                        <Label Text="What did you do?" Style="{StaticResource SectionTitle}" />
+                        <Picker Title="Select service" ItemsSource="{Binding Categories}" SelectedItem="{Binding SelectedCategory}" />
+                    </VerticalStackLayout>
+
+                    <Border Style="{StaticResource WarnChip}" IsVisible="{Binding IsCustom}" HorizontalOptions="Start">
+                        <Label FontSize="11" FontAttributes="Bold" TextColor="#B45309">
+                            <Label.FormattedText>
+                                <FormattedString>
+                                    <Span Text="Custom reminder: " />
+                                    <Span Text="{Binding ServiceTitle}" />
+                                </FormattedString>
+                            </Label.FormattedText>
+                        </Label>
+                    </Border>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <VerticalStackLayout Grid.Column="0" Spacing="6">
+                            <Label Text="When" Style="{StaticResource SectionTitle}" />
+                            <DatePicker Date="{Binding PerformedOn}" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1" Spacing="6" IsVisible="{Binding UsesHours, Converter={StaticResource InvertBool}}">
+                            <Label Text="Odometer (km)" Style="{StaticResource SectionTitle}" />
+                            <Entry Keyboard="Numeric" Text="{Binding OdometerKm}" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1" Spacing="6" IsVisible="{Binding UsesHours}">
+                            <Label Text="Engine hours" Style="{StaticResource SectionTitle}" />
+                            <Entry Keyboard="Numeric" Text="{Binding EngineHours}" />
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <VerticalStackLayout Grid.Column="0" Spacing="6">
+                            <Label Text="Done by" Style="{StaticResource SectionTitle}" />
+                            <Entry Placeholder="Self / Shop name" Text="{Binding PerformedBy}" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1" Spacing="6">
+                            <Label Text="Cost" Style="{StaticResource SectionTitle}" />
+                            <Entry Placeholder="0.00" Keyboard="Numeric" Text="{Binding Cost}" />
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Notes" Style="{StaticResource SectionTitle}" />
+                        <Editor Placeholder="Parts, brand, torque values..." AutoSize="TextChanges" HeightRequest="90" Text="{Binding Notes}" />
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Button Grid.Column="0" Text="Cancel" Style="{StaticResource SecondaryButton}" Command="{Binding CancelCommand}" />
+                <Button Grid.Column="1" Text="Save entry" Command="{Binding SaveCommand}" />
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

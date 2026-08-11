@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="MotoMinder.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:MotoMinder.Views"
+    Shell.FlyoutBehavior="Disabled"
+    Title="MotoMinder">
+
+    <TabBar>
+        <ShellContent
+            Title="Garage"
+            Icon="mm_garage.png"
+            ContentTemplate="{DataTemplate views:GaragePage}"
+            Route="GaragePage" />
+
+        <ShellContent
+            Title="About"
+            Icon="mm_gauge.png"
+            ContentTemplate="{DataTemplate views:AboutPage}"
+            Route="AboutPage" />
+    </TabBar>
+
+</Shell>

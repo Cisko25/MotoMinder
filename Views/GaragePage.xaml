@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MotoMinder.ViewModels"
+             xmlns:behaviors="clr-namespace:MotoMinder.Behaviors"
+             x:Class="MotoMinder.Views.GaragePage"
+             x:DataType="vm:GarageViewModel"
+             Title="Garage">
+
+    <Grid>
+
+        <Image Source="mm_backdrop.png"
+               Aspect="AspectFill"
+               HorizontalOptions="Fill"
+               VerticalOptions="Fill"
+               Opacity="0.9"
+               InputTransparent="True" />
+
+        <RefreshView Command="{Binding LoadCommand}"
+                     IsRefreshing="{Binding IsBusy}">
+
+            <ScrollView>
+                <VerticalStackLayout x:Name="RootStack" Padding="16,12,16,120" Spacing="18">
+
+                    <Border x:Name="HeroCard"
+                            StrokeShape="RoundRectangle 22"
+                            Stroke="Transparent"
+                            BackgroundColor="#0F172A"
+                            Padding="0">
+                        <Border.Behaviors>
+                            <behaviors:FadeInBehavior Delay="0" Duration="520" OffsetY="24" />
+                        </Border.Behaviors>
+                        <Grid MinimumHeightRequest="200" Padding="20,20,20,20" IsClippedToBounds="True">
+                            <BoxView x:Name="HeroCircleRose"
+                                     Color="#9F1239"
+                                     WidthRequest="220" HeightRequest="220"
+                                     CornerRadius="110"
+                                     Opacity="0.28"
+                                     HorizontalOptions="End"
+                                     VerticalOptions="Start"
+                                     TranslationX="90" TranslationY="-90"
+                                     InputTransparent="True" />
+
+                            <BoxView x:Name="HeroCircleAmber"
+                                     Color="#F59E0B"
+                                     WidthRequest="160" HeightRequest="160"
+                                     CornerRadius="80"
+                                     Opacity="0.14"
+                                     HorizontalOptions="Start"
+                                     VerticalOptions="End"
+                                     TranslationX="-60" TranslationY="70"
+                                     InputTransparent="True" />
+
+                            <Border x:Name="HeroShine"
+                                    WidthRequest="46"
+                                    HeightRequest="220"
+                                    BackgroundColor="#22FFFFFF"
+                                    Stroke="Transparent"
+                                    StrokeShape="RoundRectangle 10"
+                                    Rotation="18"
+                                    Opacity="0.35"
+                                    InputTransparent="True"
+                                    HorizontalOptions="Start"
+                                    VerticalOptions="Center">
+                                <Border.Behaviors>
+                                    <behaviors:ShineSweepBehavior StartX="-260" EndX="900" Duration="1600" RestFraction="0.7" />
+                                </Border.Behaviors>
+                            </Border>
+
+                            <Grid x:Name="HeroInner"
+                                  ColumnDefinitions="Auto,*"
+                                  ColumnSpacing="18"
+                                  VerticalOptions="Center"
+                                  HorizontalOptions="Fill">
+                                <Image x:Name="HeroBike"
+                                       Grid.Column="0"
+                                       Source="mm_bike_hero.png"
+                                       WidthRequest="220"
+                                       HeightRequest="150"
+                                       Aspect="AspectFit"
+                                       VerticalOptions="Center">
+                                    <Image.Behaviors>
+                                        <behaviors:FloatBehavior Amplitude="6" Duration="2800" />
+                                    </Image.Behaviors>
+                                </Image>
+                                <VerticalStackLayout Grid.Column="1"
+                                                     Spacing="4"
+                                                     VerticalOptions="Center"
+                                                     HorizontalOptions="Fill">
+                                    <Label x:Name="HeroKicker"
+                                           Text="RIDE. SERVICE. REPEAT."
+                                           FontFamily="Michroma"
+                                           FontSize="10"
+                                           CharacterSpacing="4"
+                                           TextTransform="Uppercase"
+                                           TextColor="#FBBF24"
+                                           LineBreakMode="WordWrap">
+                                        <Label.Behaviors>
+                                            <behaviors:PulseBehavior MinOpacity="0.4" MaxOpacity="1" Duration="1600" />
+                                        </Label.Behaviors>
+                                    </Label>
+                                    <Label x:Name="HeroTitle"
+                                           Text="Your garage"
+                                           FontFamily="Racing"
+                                           FontSize="40"
+                                           CharacterSpacing="1"
+                                           TextColor="#F8FAFC"
+                                           LineBreakMode="WordWrap"
+                                           Margin="0,4,0,0" />
+                                    <Label x:Name="HeroTagline"
+                                           Text="Every service interval, every bike, in one place."
+                                           FontFamily="Rajdhani"
+                                           FontSize="14"
+                                           TextColor="#94A3B8"
+                                           LineBreakMode="WordWrap"
+                                           MaxLines="3" />
+                                    <FlexLayout Direction="Row"
+                                                Wrap="Wrap"
+                                                JustifyContent="Start"
+                                                AlignItems="Center"
+                                                Margin="0,12,0,0">
+                                        <Border BackgroundColor="#1E293B" Stroke="Transparent" StrokeShape="RoundRectangle 999" Padding="10,4" Margin="0,0,6,6">
+                                            <Label FontSize="11" FontAttributes="Bold" TextColor="#F8FAFC">
+                                                <Label.FormattedText>
+                                                    <FormattedString>
+                                                        <Span Text="{Binding TotalBikes}" />
+                                                        <Span Text=" bikes" />
+                                                    </FormattedString>
+                                                </Label.FormattedText>
+                                            </Label>
+                                        </Border>
+                                        <Border BackgroundColor="#7F1D1D" Stroke="Transparent" StrokeShape="RoundRectangle 999" Padding="10,4" Margin="0,0,6,6"
+                                                IsVisible="{Binding TotalOverdue, Converter={StaticResource GreaterThanZero}}">
+                                            <Label FontSize="11" FontAttributes="Bold" TextColor="#FCA5A5">
+                                                <Label.FormattedText>
+                                                    <FormattedString>
+                                                        <Span Text="{Binding TotalOverdue}" />
+                                                        <Span Text=" overdue" />
+                                                    </FormattedString>
+                                                </Label.FormattedText>
+                                            </Label>
+                                            <Border.Behaviors>
+                                                <behaviors:PulseBehavior MinOpacity="0.55" MaxOpacity="1" Duration="1100" />
+                                            </Border.Behaviors>
+                                        </Border>
+                                    </FlexLayout>
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Grid>
+                    </Border>
+
+                    <!-- Stat tiles (staggered fade-in in code-behind) -->
+                    <Grid x:Name="StatRow" ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                        <Border x:Name="StatBikes" Grid.Column="0" Style="{StaticResource Card}" Padding="14">
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="Bikes" Style="{StaticResource SectionTitle}" />
+                                <Label Style="{StaticResource Metric}">
+                                    <Label.Behaviors>
+                                        <behaviors:CountUpBehavior Target="{Binding TotalBikes}" Duration="900" />
+                                    </Label.Behaviors>
+                                </Label>
+                            </VerticalStackLayout>
+                        </Border>
+                        <Border x:Name="StatOverdue" Grid.Column="1" Style="{StaticResource Card}" Padding="14">
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="Overdue" Style="{StaticResource SectionTitle}" TextColor="#E11D48" />
+                                <Label Style="{StaticResource Metric}" TextColor="#E11D48">
+                                    <Label.Behaviors>
+                                        <behaviors:CountUpBehavior Target="{Binding TotalOverdue}" Duration="1000" />
+                                    </Label.Behaviors>
+                                </Label>
+                            </VerticalStackLayout>
+                        </Border>
+                        <Border x:Name="StatDueSoon" Grid.Column="2" Style="{StaticResource Card}" Padding="14">
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="Due soon" Style="{StaticResource SectionTitle}" TextColor="#B45309" />
+                                <Label Style="{StaticResource Metric}" TextColor="#B45309">
+                                    <Label.Behaviors>
+                                        <behaviors:CountUpBehavior Target="{Binding TotalDueSoon}" Duration="1100" />
+                                    </Label.Behaviors>
+                                </Label>
+                            </VerticalStackLayout>
+                        </Border>
+                    </Grid>
+
+                    <!-- Empty state -->
+                    <Border x:Name="EmptyState"
+                            Style="{StaticResource Card}"
+                            Padding="20"
+                            IsVisible="{Binding HasBikes, Converter={StaticResource InvertBool}}">
+                        <VerticalStackLayout Spacing="14">
+                            <Image Source="mm_bike_hero.png" HeightRequest="130" Aspect="AspectFit" HorizontalOptions="Center">
+                                <Image.Behaviors>
+                                    <behaviors:FloatBehavior Amplitude="8" Duration="3200" />
+                                </Image.Behaviors>
+                            </Image>
+                            <Label Text="Roll your first bike into the garage" HorizontalTextAlignment="Center" FontFamily="OpenSansSemibold" FontSize="18" />
+                            <Label Text="Pick your brand and model to load the official maintenance schedule, or add a custom bike. It takes about a minute."
+                                   Style="{StaticResource Muted}" HorizontalTextAlignment="Center" />
+                            <Button Text="Add motorcycle" Command="{Binding AddBikeCommand}" HorizontalOptions="Center" MinimumWidthRequest="200" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Motorcycle list -->
+                    <VerticalStackLayout x:Name="ListStack" Spacing="12"
+                                         IsVisible="{Binding HasBikes}">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="Motorcycles" Style="{StaticResource SectionTitle}" VerticalOptions="Center" />
+                            <Button Grid.Column="1"
+                                    Text="+ Add"
+                                    Style="{StaticResource GhostButton}"
+                                    Command="{Binding AddBikeCommand}" />
+                        </Grid>
+
+                        <CollectionView ItemsSource="{Binding Bikes}" SelectionMode="None">
+                            <CollectionView.ItemsLayout>
+                                <LinearItemsLayout Orientation="Vertical" ItemSpacing="14" />
+                            </CollectionView.ItemsLayout>
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate x:DataType="vm:GarageCardViewModel">
+                                    <Border Style="{StaticResource Card}" Padding="0">
+                                        <Border.GestureRecognizers>
+                                            <TapGestureRecognizer
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:GarageViewModel}}, Path=OpenBikeCommand}"
+                                                CommandParameter="{Binding .}" />
+                                        </Border.GestureRecognizers>
+
+                                        <Grid ColumnDefinitions="6,*">
+
+                                            <!-- Status accent bar -->
+                                            <BoxView Grid.Column="0" Color="{Binding StatusColor}" />
+
+                                            <Grid Grid.Column="1" RowDefinitions="Auto,Auto,Auto" Padding="16" RowSpacing="12">
+
+                                                <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto">
+
+                                                    <Border Grid.Column="0"
+                                                            WidthRequest="72" HeightRequest="72"
+                                                            Style="{StaticResource AccentTile}">
+                                                        <Image Source="{Binding Motorcycle.IconAsset}" WidthRequest="56" HeightRequest="56" HorizontalOptions="Center" VerticalOptions="Center" />
+                                                    </Border>
+
+                                                    <VerticalStackLayout Grid.Column="1" Padding="14,0,0,0" VerticalOptions="Center" Spacing="2">
+                                                        <Label Text="{Binding Motorcycle.DisplayName}" FontFamily="RajdhaniBold" FontSize="19" CharacterSpacing="0.5" />
+                                                        <Label Text="{Binding Motorcycle.SubtitleLine}" Style="{StaticResource Muted}" />
+                                                    </VerticalStackLayout>
+
+                                                    <Border Grid.Column="2"
+                                                            VerticalOptions="Center"
+                                                            Style="{StaticResource Chip}">
+                                                        <Label Text="{Binding StatusText}" FontSize="11" TextColor="{Binding StatusColor}" FontAttributes="Bold" />
+                                                    </Border>
+                                                </Grid>
+
+                                                <BoxView Grid.Row="1" HeightRequest="1" Color="{AppThemeBinding Light={StaticResource Border}, Dark={StaticResource BorderDark}}" />
+
+                                                <Grid Grid.Row="2" ColumnDefinitions="*,*" ColumnSpacing="10">
+                                                    <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                                        <Label Text="Usage" Style="{StaticResource SectionTitle}" />
+                                                        <Label Text="{Binding Motorcycle.UsageDisplay}" Style="{StaticResource Digital}" FontSize="18" />
+                                                    </VerticalStackLayout>
+                                                    <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                                        <Label Text="Next service" Style="{StaticResource SectionTitle}" />
+                                                        <Label Text="{Binding NextService.Title, FallbackValue='All caught up'}" FontFamily="RajdhaniSemi" FontSize="16" LineBreakMode="TailTruncation" />
+                                                        <Label Text="{Binding NextService.DueSummary, FallbackValue=''}" Style="{StaticResource Muted}" />
+                                                    </VerticalStackLayout>
+                                                </Grid>
+
+                                            </Grid>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+            </ScrollView>
+        </RefreshView>
+
+    </Grid>
+
+</ContentPage>

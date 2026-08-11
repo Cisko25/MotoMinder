@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MotoMinder.Views.AboutPage"
+             Title="About">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="18">
+
+            <Border WidthRequest="96" HeightRequest="96"
+                    StrokeShape="RoundRectangle 24"
+                    Background="#0B1220"
+                    Stroke="Transparent"
+                    HorizontalOptions="Center"
+                    Padding="0">
+                <Image Source="mm_gauge.png" WidthRequest="54" HeightRequest="54" HorizontalOptions="Center" VerticalOptions="Center" />
+            </Border>
+
+            <VerticalStackLayout Spacing="4" HorizontalOptions="Center">
+                <Label Text="MotoMinder" Style="{StaticResource Display}" HorizontalTextAlignment="Center" />
+                <Label Text="Ride. Service. Repeat." Style="{StaticResource Muted}" HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="What it does" Style="{StaticResource SubHeadline}" />
+                    <Label Text="MotoMinder gives you a factory-style service schedule for any motorcycle in your garage. Track odometer readings, log completed work, and see exactly what's due next — from chain lube to valve clearance." />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Data &amp; privacy" Style="{StaticResource SubHeadline}" />
+                    <Label Text="All data stays on this device. Nothing is uploaded. Service intervals are based on typical OEM manuals for popular models; always cross-check with your bike's owner's manual for the definitive intervals." />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Categories tracked" Style="{StaticResource SubHeadline}" />
+                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto" RowSpacing="10" ColumnSpacing="14">
+                        <HorizontalStackLayout Grid.Row="0" Grid.Column="0" Spacing="10"><Image Source="mm_oil.png" WidthRequest="20" HeightRequest="20" /><Label Text="Engine oil" VerticalOptions="Center" /></HorizontalStackLayout>
+                        <HorizontalStackLayout Grid.Row="0" Grid.Column="1" Spacing="10"><Image Source="mm_air.png" WidthRequest="20" HeightRequest="20" /><Label Text="Air filter" VerticalOptions="Center" /></HorizontalStackLayout>
+                        <HorizontalStackLayout Grid.Row="1" Grid.Column="0" Spacing="10"><Image Source="mm_chain.png" WidthRequest="20" HeightRequest="20" /><Label Text="Chain / belt" VerticalOptions="Center" /></HorizontalStackLayout>
+                        <HorizontalStackLayout Grid.Row="1" Grid.Column="1" Spacing="10"><Image Source="mm_spark.png" WidthRequest="20" HeightRequest="20" /><Label Text="Spark plug" VerticalOptions="Center" /></HorizontalStackLayout>
+                        <HorizontalStackLayout Grid.Row="2" Grid.Column="0" Spacing="10"><Image Source="mm_brake.png" WidthRequest="20" HeightRequest="20" /><Label Text="Brakes" VerticalOptions="Center" /></HorizontalStackLayout>
+                        <HorizontalStackLayout Grid.Row="2" Grid.Column="1" Spacing="10"><Image Source="mm_coolant.png" WidthRequest="20" HeightRequest="20" /><Label Text="Coolant" VerticalOptions="Center" /></HorizontalStackLayout>
+                        <HorizontalStackLayout Grid.Row="3" Grid.Column="0" Spacing="10"><Image Source="mm_valve.png" WidthRequest="20" HeightRequest="20" /><Label Text="Valve clearance" VerticalOptions="Center" /></HorizontalStackLayout>
+                        <HorizontalStackLayout Grid.Row="3" Grid.Column="1" Spacing="10"><Image Source="mm_tire.png" WidthRequest="20" HeightRequest="20" /><Label Text="Tires" VerticalOptions="Center" /></HorizontalStackLayout>
+                        <HorizontalStackLayout Grid.Row="4" Grid.Column="0" Spacing="10"><Image Source="mm_battery.png" WidthRequest="20" HeightRequest="20" /><Label Text="Battery" VerticalOptions="Center" /></HorizontalStackLayout>
+                        <HorizontalStackLayout Grid.Row="4" Grid.Column="1" Spacing="10"><Image Source="mm_wrench.png" WidthRequest="20" HeightRequest="20" /><Label Text="General inspection" VerticalOptions="Center" /></HorizontalStackLayout>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="v1.0.0" HorizontalTextAlignment="Center" Style="{StaticResource Muted}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
