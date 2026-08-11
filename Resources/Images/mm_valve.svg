@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="vl_metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F1F5F9"/>
+      <stop offset="0.5" stop-color="#94A3B8"/>
+      <stop offset="1" stop-color="#1E293B"/>
+    </linearGradient>
+    <linearGradient id="vl_spring" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#CBD5E1"/>
+      <stop offset="1" stop-color="#475569"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Valve head (mushroom bottom) -->
+  <ellipse cx="16" cy="26" rx="8" ry="2.5" fill="url(#vl_metal)"/>
+  <path d="M8 26 L 24 26 L 21 23 L 11 23 Z" fill="url(#vl_metal)"/>
+
+  <!-- Valve stem -->
+  <rect x="14" y="8" width="4" height="15" fill="url(#vl_metal)"/>
+  <!-- Stem highlight -->
+  <rect x="14.5" y="8" width="1" height="15" fill="#F1F5F9" opacity="0.7"/>
+
+  <!-- Valve keepers (retainer collets) -->
+  <rect x="13" y="8" width="6" height="1.5" fill="#0B1220"/>
+
+  <!-- Spring coils -->
+  <g stroke="url(#vl_spring)" stroke-width="1.5" stroke-linecap="round" fill="none">
+    <path d="M10 11 L 22 12"/>
+    <path d="M22 12 L 10 14"/>
+    <path d="M10 14 L 22 15"/>
+    <path d="M22 15 L 10 17"/>
+    <path d="M10 17 L 22 18"/>
+    <path d="M22 18 L 10 20"/>
+    <path d="M10 20 L 22 21"/>
+  </g>
+
+  <!-- Spring seats -->
+  <rect x="8" y="10" width="16" height="1.5" fill="#334155"/>
+  <rect x="8" y="21" width="16" height="1.5" fill="#334155"/>
+
+  <!-- Retainer cap on top -->
+  <rect x="12" y="5" width="8" height="3" rx="0.8" fill="url(#vl_metal)"/>
+  <rect x="12" y="5" width="8" height="1" fill="#F1F5F9" opacity="0.7"/>
+</svg>

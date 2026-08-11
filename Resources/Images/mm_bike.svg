@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bk_body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F43F5E"/>
+      <stop offset="1" stop-color="#881337"/>
+    </linearGradient>
+    <linearGradient id="bk_chrome" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E2E8F0"/>
+      <stop offset="1" stop-color="#334155"/>
+    </linearGradient>
+    <radialGradient id="bk_tire" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0.5" stop-color="#0F172A"/>
+      <stop offset="1" stop-color="#020617"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Rear wheel -->
+  <circle cx="14" cy="46" r="10" fill="url(#bk_tire)"/>
+  <circle cx="14" cy="46" r="6"  fill="#334155"/>
+  <circle cx="14" cy="46" r="2"  fill="#0B1220"/>
+  <g stroke="#0F172A" stroke-width="1" stroke-linecap="round">
+    <line x1="14" y1="46" x2="14" y2="41"/>
+    <line x1="14" y1="46" x2="18" y2="49"/>
+    <line x1="14" y1="46" x2="10" y2="49"/>
+  </g>
+
+  <!-- Front wheel -->
+  <circle cx="50" cy="46" r="10" fill="url(#bk_tire)"/>
+  <circle cx="50" cy="46" r="6"  fill="#334155"/>
+  <circle cx="50" cy="46" r="2"  fill="#0B1220"/>
+  <g stroke="#0F172A" stroke-width="1" stroke-linecap="round">
+    <line x1="50" y1="46" x2="50" y2="41"/>
+    <line x1="50" y1="46" x2="54" y2="49"/>
+    <line x1="50" y1="46" x2="46" y2="49"/>
+  </g>
+
+  <!-- Engine -->
+  <path d="M22 40 L 26 28 L 40 26 L 44 38 L 26 42 Z" fill="#0F172A"/>
+  <g stroke="#475569" stroke-width="0.6">
+    <line x1="26" y1="30" x2="40" y2="28"/>
+    <line x1="27" y1="33" x2="41" y2="31"/>
+    <line x1="27" y1="36" x2="41" y2="34"/>
+  </g>
+
+  <!-- Tank -->
+  <path d="M28 26 Q 26 16 44 14 Q 54 12 56 22 L 52 28 L 30 30 Z" fill="url(#bk_body)"/>
+  <path d="M30 18 Q 42 14 52 16 L 50 22 Q 40 18 32 24 Z" fill="#FFFFFF" opacity="0.22"/>
+
+  <!-- Tail -->
+  <path d="M18 28 L 28 26 L 28 32 L 18 34 Z" fill="#0B1220"/>
+
+  <!-- Fork -->
+  <line x1="50" y1="30" x2="54" y2="18" stroke="url(#bk_chrome)" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Handlebar -->
+  <line x1="54" y1="18" x2="60" y2="14" stroke="#0B1220" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Windscreen -->
+  <path d="M54 20 Q 60 8 62 12 L 60 18 Q 56 18 54 24 Z" fill="#F8FAFC" opacity="0.7"/>
+
+  <!-- Headlight -->
+  <path d="M56 22 L 62 24 L 60 28 L 55 26 Z" fill="#FBBF24"/>
+
+  <!-- Exhaust -->
+  <rect x="16" y="42" width="10" height="3" rx="1.5" fill="url(#bk_chrome)"/>
+</svg>

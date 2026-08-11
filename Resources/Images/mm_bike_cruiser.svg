@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="96" height="72" viewBox="0 0 96 72" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="cr_tank" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F43F5E"/>
+      <stop offset="1" stop-color="#7F1D1D"/>
+    </linearGradient>
+    <linearGradient id="cr_chrome" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F1F5F9"/>
+      <stop offset="1" stop-color="#475569"/>
+    </linearGradient>
+    <radialGradient id="cr_tire" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0.5" stop-color="#0F172A"/>
+      <stop offset="1" stop-color="#020617"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Big rear wheel -->
+  <circle cx="20" cy="52" r="16" fill="url(#cr_tire)"/>
+  <circle cx="20" cy="52" r="11" fill="url(#cr_chrome)"/>
+  <circle cx="20" cy="52" r="3" fill="#0B1220"/>
+  <g stroke="#94A3B8" stroke-width="0.8">
+    <line x1="20" y1="41" x2="20" y2="63"/>
+    <line x1="9"  y1="52" x2="31" y2="52"/>
+    <line x1="12" y1="44" x2="28" y2="60"/>
+    <line x1="12" y1="60" x2="28" y2="44"/>
+  </g>
+
+  <!-- Big front wheel -->
+  <circle cx="80" cy="52" r="16" fill="url(#cr_tire)"/>
+  <circle cx="80" cy="52" r="11" fill="url(#cr_chrome)"/>
+  <circle cx="80" cy="52" r="3" fill="#0B1220"/>
+  <g stroke="#94A3B8" stroke-width="0.8">
+    <line x1="80" y1="41" x2="80" y2="63"/>
+    <line x1="69" y1="52" x2="91" y2="52"/>
+    <line x1="72" y1="44" x2="88" y2="60"/>
+    <line x1="72" y1="60" x2="88" y2="44"/>
+  </g>
+
+  <!-- Chrome front fender -->
+  <path d="M64 52 Q 80 34 96 52" fill="none" stroke="url(#cr_chrome)" stroke-width="3" stroke-linecap="round"/>
+  <!-- Chrome rear fender -->
+  <path d="M4 52 Q 20 30 36 52" fill="none" stroke="url(#cr_chrome)" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- V-Twin engine (visible between wheels, low slung) -->
+  <g>
+    <path d="M40 44 L 44 30 L 50 30 L 48 44 Z" fill="#1E293B"/>
+    <path d="M58 44 L 54 30 L 60 30 L 62 44 Z" fill="#1E293B"/>
+    <g stroke="#64748B" stroke-width="0.6">
+      <line x1="43" y1="34" x2="49" y2="34"/>
+      <line x1="43" y1="37" x2="49" y2="37"/>
+      <line x1="43" y1="40" x2="49" y2="40"/>
+      <line x1="55" y1="34" x2="61" y2="34"/>
+      <line x1="55" y1="37" x2="61" y2="37"/>
+      <line x1="55" y1="40" x2="61" y2="40"/>
+    </g>
+    <rect x="45" y="42" width="16" height="4" fill="#0B1220"/>
+  </g>
+
+  <!-- Teardrop tank -->
+  <path d="M36 32 Q 34 20 52 18 Q 68 16 70 28 L 68 34 L 38 36 Z" fill="url(#cr_tank)"/>
+  <!-- Tank highlight -->
+  <path d="M38 22 Q 52 18 66 20 L 64 26 Q 52 22 40 28 Z" fill="#FFFFFF" opacity="0.22"/>
+  <!-- Fuel cap -->
+  <circle cx="52" cy="24" r="1.5" fill="#0B1220"/>
+
+  <!-- Seat (low, wide) -->
+  <path d="M30 32 L 40 30 L 40 36 L 32 40 Z" fill="#0B1220"/>
+  <!-- Passenger pillion -->
+  <path d="M26 36 L 30 34 L 30 40 L 24 42 Z" fill="#0B1220"/>
+
+  <!-- Chrome dual exhaust -->
+  <path d="M50 44 L 34 56" fill="none" stroke="url(#cr_chrome)" stroke-width="2.5" stroke-linecap="round"/>
+  <rect x="24" y="54" width="14" height="4" rx="2" fill="url(#cr_chrome)"/>
+
+  <!-- Fork (long, raked out) -->
+  <line x1="70" y1="30" x2="82" y2="42" stroke="url(#cr_chrome)" stroke-width="2" stroke-linecap="round"/>
+  <line x1="72" y1="28" x2="84" y2="40" stroke="url(#cr_chrome)" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Ape-hanger handlebars -->
+  <path d="M70 30 L 76 10" fill="none" stroke="#0B1220" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M76 10 Q 84 8 88 12" fill="none" stroke="#0B1220" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="88" cy="12" r="1.5" fill="#94A3B8"/>
+
+  <!-- Headlight (round, chrome) -->
+  <circle cx="80" cy="30" r="5" fill="url(#cr_chrome)"/>
+  <circle cx="80" cy="30" r="3.5" fill="#FBBF24"/>
+  <circle cx="80" cy="30" r="1.5" fill="#FEF3C7"/>
+</svg>

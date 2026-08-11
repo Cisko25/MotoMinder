@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="ol_can" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F59E0B"/>
+      <stop offset="1" stop-color="#78350F"/>
+    </linearGradient>
+    <linearGradient id="ol_drop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FBBF24"/>
+      <stop offset="1" stop-color="#B45309"/>
+    </linearGradient>
+    <linearGradient id="ol_metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F1F5F9"/>
+      <stop offset="1" stop-color="#475569"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Spout (long thin) -->
+  <path d="M22 6 L 28 4 L 29 6 L 23 9 Z" fill="url(#ol_metal)"/>
+
+  <!-- Can body -->
+  <path d="M4 12 L 22 8 L 24 12 L 24 26 L 4 26 Z" fill="url(#ol_can)"/>
+  <!-- Shoulder highlight -->
+  <path d="M4 12 L 22 8 L 22 10 L 4 14 Z" fill="#FFFFFF" opacity="0.28"/>
+  <!-- Label panel -->
+  <rect x="7" y="16" width="14" height="8" rx="1" fill="#0B1220"/>
+  <text x="14" y="22" font-family="Arial Black,Arial" font-size="6" font-weight="900" text-anchor="middle" fill="#FBBF24">SAE</text>
+  <!-- Bottom rim -->
+  <rect x="4" y="24" width="20" height="2" fill="#78350F"/>
+  <rect x="4" y="26" width="20" height="1" fill="#0B1220"/>
+
+  <!-- Falling oil drop -->
+  <path d="M28 12 Q 30 15 28 17 Q 26 15 28 12 Z" fill="url(#ol_drop)"/>
+  <ellipse cx="28" cy="14" rx="0.6" ry="1.5" fill="#FEF3C7" opacity="0.7"/>
+</svg>

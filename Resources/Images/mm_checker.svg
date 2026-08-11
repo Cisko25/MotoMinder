@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="240" height="240" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="fl_pole" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F1F5F9"/>
+      <stop offset="1" stop-color="#334155"/>
+    </linearGradient>
+    <radialGradient id="fl_wave" cx="0.3" cy="0.5" r="0.7">
+      <stop offset="0" stop-color="#0B1220" stop-opacity="1"/>
+      <stop offset="1" stop-color="#0B1220" stop-opacity="0.85"/>
+    </radialGradient>
+  </defs>
+  <!-- Pole -->
+  <rect x="16" y="10" width="6" height="220" fill="url(#fl_pole)"/>
+  <!-- Finial -->
+  <circle cx="19" cy="10" r="6" fill="#F43F5E"/>
+  <circle cx="19" cy="10" r="3" fill="#FCA5A5"/>
+
+  <!-- Flag body with a rippling wave using a clip -->
+  <g transform="translate(22 20)">
+    <!-- Backing (dark) -->
+    <path d="M0 0 Q 60 -8 120 0 Q 160 6 200 0 L 200 90 Q 160 96 120 90 Q 60 82 0 90 Z" fill="url(#fl_wave)"/>
+
+    <!-- Checker squares (8 wide, 4 tall) placed with slight curvature -->
+    <g fill="#F8FAFC">
+      <!-- Row 0 -->
+      <rect x="0"   y="2"  width="25" height="22"/>
+      <rect x="50"  y="0"  width="25" height="22"/>
+      <rect x="100" y="0"  width="25" height="22"/>
+      <rect x="150" y="0"  width="25" height="22"/>
+      <!-- Row 1 -->
+      <rect x="25"  y="24" width="25" height="22"/>
+      <rect x="75"  y="24" width="25" height="22"/>
+      <rect x="125" y="24" width="25" height="22"/>
+      <rect x="175" y="24" width="25" height="22"/>
+      <!-- Row 2 -->
+      <rect x="0"   y="46" width="25" height="22"/>
+      <rect x="50"  y="46" width="25" height="22"/>
+      <rect x="100" y="46" width="25" height="22"/>
+      <rect x="150" y="46" width="25" height="22"/>
+      <!-- Row 3 -->
+      <rect x="25"  y="68" width="25" height="22"/>
+      <rect x="75"  y="68" width="25" height="22"/>
+      <rect x="125" y="68" width="25" height="22"/>
+      <rect x="175" y="68" width="25" height="22"/>
+    </g>
+
+    <!-- Highlight sheen -->
+    <path d="M0 0 Q 60 -8 120 0 Q 160 6 200 0 L 200 20 Q 100 12 0 22 Z" fill="#FFFFFF" opacity="0.06"/>
+
+    <!-- Bottom shadow -->
+    <path d="M0 68 Q 60 76 120 70 Q 160 66 200 72 L 200 90 Q 160 96 120 90 Q 60 82 0 90 Z" fill="#0B1220" opacity="0.28"/>
+  </g>
+</svg>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bt_body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1E293B"/>
+      <stop offset="1" stop-color="#0B1220"/>
+    </linearGradient>
+    <linearGradient id="bt_stripe" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F87171"/>
+      <stop offset="1" stop-color="#B91C1C"/>
+    </linearGradient>
+  </defs>
+  <!-- Terminals -->
+  <rect x="8"  y="5" width="4" height="3" rx="1" fill="#94A3B8"/>
+  <rect x="20" y="5" width="4" height="3" rx="1" fill="#94A3B8"/>
+  <rect x="8"  y="5" width="4" height="1.5" fill="#F1F5F9"/>
+  <rect x="20" y="5" width="4" height="1.5" fill="#F1F5F9"/>
+
+  <!-- Body -->
+  <rect x="5" y="8" width="22" height="19" rx="2" fill="url(#bt_body)"/>
+  <!-- Top ridges (like cell tops) -->
+  <g fill="#334155">
+    <rect x="7"  y="9" width="4" height="3" rx="0.5"/>
+    <rect x="12" y="9" width="4" height="3" rx="0.5"/>
+    <rect x="17" y="9" width="4" height="3" rx="0.5"/>
+    <rect x="22" y="9" width="3" height="3" rx="0.5"/>
+  </g>
+  <!-- Label stripe -->
+  <rect x="5" y="15" width="22" height="6" fill="url(#bt_stripe)"/>
+  <!-- Plus/minus symbols on label -->
+  <g fill="#FFFFFF">
+    <rect x="8"  y="17" width="3" height="1"/>
+    <rect x="9"  y="16" width="1" height="3"/>
+    <rect x="22" y="17" width="3" height="1"/>
+  </g>
+  <!-- Bottom feet -->
+  <rect x="7" y="27" width="4" height="2" fill="#020617"/>
+  <rect x="21" y="27" width="4" height="2" fill="#020617"/>
+  <!-- Body highlight -->
+  <rect x="5" y="8"  width="22" height="1" fill="#475569" opacity="0.7"/>
+</svg>

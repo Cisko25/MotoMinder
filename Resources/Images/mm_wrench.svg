@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="wr_metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F1F5F9"/>
+      <stop offset="0.5" stop-color="#94A3B8"/>
+      <stop offset="1" stop-color="#334155"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Wrench body (rotated -45 deg) -->
+  <g transform="rotate(-45 16 16)">
+    <!-- Shaft -->
+    <rect x="14" y="10" width="4" height="16" rx="0.5" fill="url(#wr_metal)"/>
+    <!-- Grip pattern -->
+    <g stroke="#0B1220" stroke-width="0.4">
+      <line x1="15" y1="14" x2="17" y2="14"/>
+      <line x1="15" y1="16" x2="17" y2="16"/>
+      <line x1="15" y1="18" x2="17" y2="18"/>
+      <line x1="15" y1="20" x2="17" y2="20"/>
+      <line x1="15" y1="22" x2="17" y2="22"/>
+    </g>
+
+    <!-- Open-end jaw (top) -->
+    <path d="M11 4 L 21 4 L 21 8 L 18 8 L 18 12 L 14 12 L 14 8 L 11 8 Z" fill="url(#wr_metal)"/>
+    <!-- Top highlight -->
+    <path d="M11 4 L 21 4 L 21 5 L 11 5 Z" fill="#F1F5F9" opacity="0.7"/>
+
+    <!-- Ring end (bottom) -->
+    <circle cx="16" cy="27" r="5" fill="url(#wr_metal)"/>
+    <circle cx="16" cy="27" r="2.5" fill="#0B1220"/>
+    <!-- Bolt hex pattern in ring -->
+    <g stroke="#94A3B8" stroke-width="0.4">
+      <line x1="14" y1="27" x2="18" y2="27"/>
+      <line x1="15" y1="25" x2="17" y2="29"/>
+      <line x1="17" y1="25" x2="15" y2="29"/>
+    </g>
+  </g>
+</svg>

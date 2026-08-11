@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="96" height="72" viewBox="0 0 96 72" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sp_fairing" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F43F5E"/>
+      <stop offset="1" stop-color="#881337"/>
+    </linearGradient>
+    <linearGradient id="sp_chrome" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E2E8F0"/>
+      <stop offset="1" stop-color="#334155"/>
+    </linearGradient>
+    <radialGradient id="sp_tire" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0.5" stop-color="#0F172A"/>
+      <stop offset="1" stop-color="#020617"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Rear wheel -->
+  <circle cx="18" cy="52" r="14" fill="url(#sp_tire)"/>
+  <circle cx="18" cy="52" r="9" fill="#334155"/>
+  <circle cx="18" cy="52" r="3" fill="#0B1220"/>
+  <g stroke="#0F172A" stroke-width="1.4" stroke-linecap="round">
+    <line x1="18" y1="52" x2="18" y2="45"/>
+    <line x1="18" y1="52" x2="24" y2="56"/>
+    <line x1="18" y1="52" x2="12" y2="56"/>
+  </g>
+
+  <!-- Front wheel -->
+  <circle cx="78" cy="52" r="14" fill="url(#sp_tire)"/>
+  <circle cx="78" cy="52" r="9" fill="#334155"/>
+  <circle cx="78" cy="52" r="3" fill="#0B1220"/>
+  <g stroke="#0F172A" stroke-width="1.4" stroke-linecap="round">
+    <line x1="78" y1="52" x2="78" y2="45"/>
+    <line x1="78" y1="52" x2="84" y2="56"/>
+    <line x1="78" y1="52" x2="72" y2="56"/>
+  </g>
+  <!-- Front brake caliper -->
+  <rect x="71" y="49" width="3" height="6" rx="1" fill="#E11D48"/>
+
+  <!-- Swingarm -->
+  <path d="M22 51 L 42 40 L 48 44 L 30 54 Z" fill="#1E293B"/>
+
+  <!-- Engine block -->
+  <path d="M38 44 L 44 30 L 60 28 L 66 42 L 46 46 Z" fill="#0F172A"/>
+  <g stroke="#334155" stroke-width="0.8" opacity="0.9">
+    <line x1="45" y1="32" x2="59" y2="30"/>
+    <line x1="46" y1="35" x2="60" y2="33"/>
+    <line x1="47" y1="38" x2="61" y2="36"/>
+    <line x1="48" y1="41" x2="62" y2="39"/>
+  </g>
+
+  <!-- Exhaust -->
+  <path d="M42 46 Q 32 54 24 52" fill="none" stroke="url(#sp_chrome)" stroke-width="2" stroke-linecap="round"/>
+  <rect x="20" y="54" width="10" height="4" rx="1.5" fill="url(#sp_chrome)"/>
+
+  <!-- Fuel tank + tail -->
+  <path d="M44 28 Q 42 18 60 16 Q 74 14 78 24 L 76 32 L 46 34 Z" fill="url(#sp_fairing)"/>
+  <path d="M46 20 Q 60 16 74 18 L 72 24 Q 60 20 48 26 Z" fill="#FFFFFF" opacity="0.2"/>
+
+  <!-- Tail cowl -->
+  <path d="M28 30 L 46 28 L 46 34 L 30 38 Z" fill="#0B1220"/>
+  <path d="M28 30 L 46 28 L 46 30 L 30 34 Z" fill="#E11D48" opacity="0.4"/>
+
+  <!-- Fairing front -->
+  <path d="M76 24 Q 84 18 88 22 L 90 30 L 82 34 Z" fill="url(#sp_fairing)"/>
+
+  <!-- Windscreen -->
+  <path d="M80 22 Q 86 12 92 14 L 90 20 Q 84 18 82 24 Z" fill="#F8FAFC" opacity="0.75"/>
+
+  <!-- Fork -->
+  <line x1="76" y1="34" x2="82" y2="18" stroke="url(#sp_chrome)" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="80" y1="34" x2="86" y2="18" stroke="url(#sp_chrome)" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Clip-on -->
+  <line x1="82" y1="18" x2="76" y2="14" stroke="#0B1220" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Headlight -->
+  <path d="M87 22 L 92 24 L 90 28 L 86 26 Z" fill="#FBBF24"/>
+
+</svg>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="mn_cover" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F43F5E"/>
+      <stop offset="1" stop-color="#7F1D1D"/>
+    </linearGradient>
+    <linearGradient id="mn_page" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F8FAFC"/>
+      <stop offset="1" stop-color="#E2E8F0"/>
+    </linearGradient>
+  </defs>
+  <!-- Back cover shadow -->
+  <path d="M6 5 L 28 5 L 28 27 L 6 27 Z" fill="#0B1220" opacity="0.35"/>
+
+  <!-- Pages showing on right -->
+  <rect x="16" y="4" width="12" height="24" rx="1" fill="url(#mn_page)"/>
+  <g stroke="#94A3B8" stroke-width="0.6">
+    <line x1="18" y1="9"  x2="26" y2="9"/>
+    <line x1="18" y1="12" x2="26" y2="12"/>
+    <line x1="18" y1="15" x2="24" y2="15"/>
+    <line x1="18" y1="18" x2="26" y2="18"/>
+    <line x1="18" y1="21" x2="25" y2="21"/>
+    <line x1="18" y1="24" x2="23" y2="24"/>
+  </g>
+
+  <!-- Left cover (front) -->
+  <path d="M4 4 L 16 4 L 16 28 L 4 28 Z" fill="url(#mn_cover)"/>
+  <!-- Cover binding accent -->
+  <rect x="4" y="4" width="2" height="24" fill="#0B1220" opacity="0.35"/>
+  <!-- Cover embossed title -->
+  <rect x="7" y="9" width="7" height="1.6" rx="0.4" fill="#FBBF24"/>
+  <rect x="7" y="12" width="5" height="1.2" rx="0.3" fill="#FBBF24" opacity="0.8"/>
+
+  <!-- Sprocket/gear on cover (service manual mark) -->
+  <g transform="translate(10 20)">
+    <circle r="3.2" fill="none" stroke="#FBBF24" stroke-width="0.8"/>
+    <g fill="#FBBF24">
+      <rect x="-0.6" y="-4" width="1.2" height="1.5"/>
+      <rect x="-0.6" y="2.5" width="1.2" height="1.5"/>
+      <rect x="-4" y="-0.6" width="1.5" height="1.2"/>
+      <rect x="2.5" y="-0.6" width="1.5" height="1.2"/>
+    </g>
+    <circle r="1" fill="#FBBF24"/>
+  </g>
+
+  <!-- Bookmark ribbon -->
+  <path d="M22 4 L 24 4 L 24 10 L 23 9 L 22 10 Z" fill="#F59E0B"/>
+</svg>

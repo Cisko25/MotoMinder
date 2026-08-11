@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="480" height="260" viewBox="0 0 480 260" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="fairing" x1="0.3" y1="0" x2="0.7" y2="1">
+      <stop offset="0" stop-color="#F43F5E"/>
+      <stop offset="0.5" stop-color="#E11D48"/>
+      <stop offset="1" stop-color="#881337"/>
+    </linearGradient>
+    <linearGradient id="fairingLip" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="tank" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F43F5E"/>
+      <stop offset="1" stop-color="#9F1239"/>
+    </linearGradient>
+    <linearGradient id="engine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#475569"/>
+      <stop offset="0.5" stop-color="#1E293B"/>
+      <stop offset="1" stop-color="#0B1220"/>
+    </linearGradient>
+    <linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E2E8F0"/>
+      <stop offset="0.5" stop-color="#94A3B8"/>
+      <stop offset="1" stop-color="#334155"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#334155"/>
+      <stop offset="0.5" stop-color="#94A3B8"/>
+      <stop offset="1" stop-color="#1E293B"/>
+    </linearGradient>
+    <radialGradient id="ground" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#0B1220" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#0B1220" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="tire" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0.55" stop-color="#0F172A"/>
+      <stop offset="1" stop-color="#020617"/>
+    </radialGradient>
+    <linearGradient id="windshield" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F8FAFC" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#94A3B8" stop-opacity="0.25"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground shadow -->
+  <ellipse cx="240" cy="228" rx="200" ry="12" fill="url(#ground)"/>
+
+  <!-- ============ REAR WHEEL ASSEMBLY ============ -->
+  <g>
+    <!-- Tire outer -->
+    <circle cx="112" cy="190" r="46" fill="url(#tire)"/>
+    <!-- Tire tread ring (subtle) -->
+    <circle cx="112" cy="190" r="44" fill="none" stroke="#1E293B" stroke-width="1"/>
+    <!-- Tread pattern - short radial marks -->
+    <g stroke="#020617" stroke-width="1.4" stroke-linecap="round">
+      <line x1="112" y1="148" x2="112" y2="154"/>
+      <line x1="140" y1="158" x2="136" y2="163"/>
+      <line x1="152" y1="182" x2="146" y2="184"/>
+      <line x1="152" y1="200" x2="146" y2="198"/>
+      <line x1="140" y1="222" x2="136" y2="217"/>
+      <line x1="112" y1="232" x2="112" y2="226"/>
+      <line x1="84"  y1="222" x2="88"  y2="217"/>
+      <line x1="72"  y1="200" x2="78"  y2="198"/>
+      <line x1="72"  y1="182" x2="78"  y2="184"/>
+      <line x1="84"  y1="158" x2="88"  y2="163"/>
+    </g>
+    <!-- Sidewall accent -->
+    <circle cx="112" cy="190" r="36" fill="none" stroke="#334155" stroke-width="1.5"/>
+    <!-- Rim -->
+    <circle cx="112" cy="190" r="30" fill="url(#rim)"/>
+    <!-- Spokes - three-spoke design -->
+    <g stroke="#0F172A" stroke-width="4" stroke-linecap="round">
+      <line x1="112" y1="190" x2="112" y2="164"/>
+      <line x1="112" y1="190" x2="135" y2="204"/>
+      <line x1="112" y1="190" x2="89"  y2="204"/>
+    </g>
+    <!-- Hub -->
+    <circle cx="112" cy="190" r="8" fill="#0F172A"/>
+    <circle cx="112" cy="190" r="4" fill="#94A3B8"/>
+    <!-- Brake disc -->
+    <circle cx="112" cy="190" r="22" fill="none" stroke="#64748B" stroke-width="1" stroke-dasharray="2 3"/>
+  </g>
+
+  <!-- ============ FRONT WHEEL ASSEMBLY ============ -->
+  <g>
+    <circle cx="368" cy="190" r="46" fill="url(#tire)"/>
+    <circle cx="368" cy="190" r="44" fill="none" stroke="#1E293B" stroke-width="1"/>
+    <g stroke="#020617" stroke-width="1.4" stroke-linecap="round">
+      <line x1="368" y1="148" x2="368" y2="154"/>
+      <line x1="396" y1="158" x2="392" y2="163"/>
+      <line x1="408" y1="182" x2="402" y2="184"/>
+      <line x1="408" y1="200" x2="402" y2="198"/>
+      <line x1="396" y1="222" x2="392" y2="217"/>
+      <line x1="368" y1="232" x2="368" y2="226"/>
+      <line x1="340" y1="222" x2="344" y2="217"/>
+      <line x1="328" y1="200" x2="334" y2="198"/>
+      <line x1="328" y1="182" x2="334" y2="184"/>
+      <line x1="340" y1="158" x2="344" y2="163"/>
+    </g>
+    <circle cx="368" cy="190" r="36" fill="none" stroke="#334155" stroke-width="1.5"/>
+    <circle cx="368" cy="190" r="30" fill="url(#rim)"/>
+    <g stroke="#0F172A" stroke-width="4" stroke-linecap="round">
+      <line x1="368" y1="190" x2="368" y2="164"/>
+      <line x1="368" y1="190" x2="391" y2="204"/>
+      <line x1="368" y1="190" x2="345" y2="204"/>
+    </g>
+    <circle cx="368" cy="190" r="8" fill="#0F172A"/>
+    <circle cx="368" cy="190" r="4" fill="#94A3B8"/>
+    <!-- Front brake disc (larger, dual-disc setup indicated) -->
+    <circle cx="368" cy="190" r="24" fill="none" stroke="#94A3B8" stroke-width="1.5" opacity="0.6"/>
+    <!-- Brake caliper -->
+    <rect x="342" y="180" width="10" height="20" rx="2" fill="#E11D48" opacity="0.9"/>
+    <rect x="343" y="182" width="8" height="16" rx="1.5" fill="#0B1220"/>
+  </g>
+
+  <!-- ============ SWINGARM ============ -->
+  <path d="M112 190 L 176 158 L 200 168 L 156 194 Z" fill="#1E293B"/>
+  <path d="M118 188 L 174 162 L 194 170 L 156 190 Z" fill="#334155" opacity="0.7"/>
+
+  <!-- ============ CHAIN ============ -->
+  <line x1="118" y1="192" x2="196" y2="164" stroke="#94A3B8" stroke-width="2.5" stroke-dasharray="2 2" opacity="0.85"/>
+
+  <!-- ============ REAR SPROCKET ============ -->
+  <circle cx="112" cy="190" r="14" fill="#334155" opacity="0.6"/>
+
+  <!-- ============ ENGINE BLOCK ============ -->
+  <g>
+    <path d="M180 176 L 200 128 L 268 122 L 288 168 L 280 184 L 190 184 Z" fill="url(#engine)"/>
+    <!-- Engine cooling fins -->
+    <g stroke="#0F172A" stroke-width="1.4" opacity="0.85">
+      <line x1="204" y1="134" x2="264" y2="130"/>
+      <line x1="207" y1="142" x2="266" y2="138"/>
+      <line x1="210" y1="150" x2="268" y2="146"/>
+      <line x1="213" y1="158" x2="270" y2="154"/>
+      <line x1="216" y1="166" x2="272" y2="162"/>
+    </g>
+    <!-- Cylinder head accent -->
+    <path d="M204 122 L 264 118 L 268 128 L 200 130 Z" fill="#475569"/>
+    <!-- Exhaust header pipe -->
+    <path d="M204 176 Q 190 200 168 214 Q 150 220 130 216" fill="none" stroke="url(#chrome)" stroke-width="6" stroke-linecap="round"/>
+    <path d="M204 176 Q 190 200 168 214 Q 150 220 130 216" fill="none" stroke="#F8FAFC" stroke-width="1" stroke-linecap="round" opacity="0.8"/>
+    <!-- Muffler can -->
+    <path d="M116 202 L 148 208 L 152 224 L 118 220 Z" fill="url(#chrome)"/>
+    <path d="M116 202 L 148 208" stroke="#F8FAFC" stroke-width="1" opacity="0.7"/>
+    <ellipse cx="118" cy="221" rx="2.5" ry="4" fill="#0B1220"/>
+  </g>
+
+  <!-- ============ FUEL TANK ============ -->
+  <path d="M212 118 Q 208 90 244 82 Q 288 76 300 96 L 308 120 L 292 130 L 216 132 Z" fill="url(#tank)"/>
+  <!-- Tank crease/knee cutout -->
+  <path d="M228 128 Q 260 118 296 122" fill="none" stroke="#7F1D1D" stroke-width="1.5" opacity="0.7"/>
+  <!-- Tank highlight streak -->
+  <path d="M220 96 Q 250 84 292 88 L 288 100 Q 258 94 224 106 Z" fill="#FFFFFF" opacity="0.18"/>
+  <!-- Fuel cap -->
+  <circle cx="264" cy="98" r="4" fill="#0B1220"/>
+  <circle cx="264" cy="98" r="2" fill="#64748B"/>
+
+  <!-- ============ SEAT / TAIL COWL ============ -->
+  <path d="M154 130 L 216 118 L 216 132 L 168 148 Q 160 148 154 140 Z" fill="#0B1220"/>
+  <path d="M154 130 L 216 118 L 216 122 L 158 132 Z" fill="#334155" opacity="0.6"/>
+  <!-- Tail unit uplift -->
+  <path d="M116 128 L 158 128 L 158 140 L 122 144 Z" fill="#0F172A"/>
+  <path d="M116 128 L 158 128 L 158 132 L 122 134 Z" fill="#E11D48" opacity="0.4"/>
+
+  <!-- ============ SUBFRAME / STRUT -->
+  <path d="M170 148 L 148 176" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- ============ FRONT FAIRING ============ -->
+  <path d="M300 96 Q 342 76 360 84 L 370 108 L 358 138 L 328 138 L 308 120 Z" fill="url(#fairing)"/>
+  <!-- Fairing highlight -->
+  <path d="M304 100 Q 340 84 358 90 L 354 100 Q 336 92 306 108 Z" fill="url(#fairingLip)"/>
+  <!-- Side air intake -->
+  <path d="M330 118 L 354 116 L 350 130 L 328 130 Z" fill="#0F172A"/>
+  <path d="M334 120 L 350 118 M 334 124 L 348 122 M 334 128 L 346 126" stroke="#475569" stroke-width="1"/>
+  <!-- Fairing lower edge accent -->
+  <path d="M308 120 L 358 138" stroke="#7F1D1D" stroke-width="1.5" opacity="0.6"/>
+
+  <!-- ============ HEADLIGHT CLUSTER ============ -->
+  <path d="M358 84 Q 372 82 376 92 L 372 106 L 356 100 Z" fill="#0B1220"/>
+  <path d="M360 88 L 374 92 L 370 102 L 358 98 Z" fill="#FBBF24"/>
+  <path d="M362 90 L 372 93 L 369 100 L 360 96 Z" fill="#FEF3C7" opacity="0.8"/>
+  <!-- LED strip -->
+  <path d="M362 84 L 376 88" stroke="#FBBF24" stroke-width="1.2" stroke-linecap="round"/>
+
+  <!-- ============ WINDSCREEN ============ -->
+  <path d="M310 88 Q 336 60 360 60 L 366 76 Q 340 74 316 96 Z" fill="url(#windshield)"/>
+  <path d="M312 88 Q 336 62 358 62" fill="none" stroke="#F8FAFC" stroke-width="1" opacity="0.6"/>
+
+  <!-- ============ FORK TUBES ============ -->
+  <path d="M354 130 L 362 78" stroke="url(#chrome)" stroke-width="6" stroke-linecap="round"/>
+  <path d="M378 130 L 384 78" stroke="url(#chrome)" stroke-width="6" stroke-linecap="round"/>
+  <path d="M354 130 L 362 78" stroke="#F8FAFC" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+  <path d="M378 130 L 384 78" stroke="#F8FAFC" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+  <!-- Triple clamp -->
+  <path d="M356 76 L 388 76 L 386 84 L 358 84 Z" fill="#1E293B"/>
+  <!-- Fork lower legs (bulges near wheel) -->
+  <ellipse cx="358" cy="150" rx="6" ry="10" fill="#0F172A"/>
+  <ellipse cx="380" cy="150" rx="6" ry="10" fill="#0F172A"/>
+
+  <!-- ============ CLIP-ON HANDLEBARS ============ -->
+  <line x1="358" y1="76" x2="336" y2="60" stroke="#0F172A" stroke-width="5" stroke-linecap="round"/>
+  <line x1="384" y1="76" x2="404" y2="66" stroke="#0F172A" stroke-width="5" stroke-linecap="round"/>
+  <!-- Handgrip -->
+  <rect x="330" y="56" width="12" height="6" rx="2" fill="#0B1220"/>
+  <rect x="402" y="62" width="12" height="6" rx="2" fill="#0B1220"/>
+  <!-- Mirror stubs -->
+  <ellipse cx="326" cy="52" rx="6" ry="4" fill="#1E293B"/>
+  <ellipse cx="410" cy="58" rx="6" ry="4" fill="#1E293B"/>
+
+  <!-- ============ DASHBOARD ============ -->
+  <path d="M340 68 L 372 68 L 370 76 L 342 76 Z" fill="#0F172A"/>
+  <rect x="344" y="70" width="24" height="4" rx="1" fill="#FBBF24" opacity="0.7"/>
+
+  <!-- ============ FOOTPEG ============ -->
+  <circle cx="200" cy="184" r="3" fill="#94A3B8"/>
+  <line x1="200" y1="184" x2="210" y2="188" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+
+</svg>
