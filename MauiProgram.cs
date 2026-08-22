@@ -3,6 +3,9 @@ using Microsoft.Extensions.Logging;
 using MotoMinder.Services;
 using MotoMinder.ViewModels;
 using MotoMinder.Views;
+#if !WINDOWS
+using Plugin.LocalNotification;
+#endif
 
 namespace MotoMinder;
 
@@ -14,6 +17,9 @@ public static class MauiProgram
         builder
             .UseMauiApp<App>()
             .UseMauiCommunityToolkit()
+#if !WINDOWS
+            .UseLocalNotification()
+#endif
             .ConfigureFonts(fonts =>
             {
                 fonts.AddFont("Rajdhani-Regular.ttf",       "Rajdhani");
@@ -36,6 +42,7 @@ public static class MauiProgram
         builder.Services.AddSingleton<MotoMinderDatabase>();
         builder.Services.AddSingleton<ScheduleService>();
         builder.Services.AddSingleton<ManualStorageService>();
+        builder.Services.AddSingleton<NotificationService>();
 
         builder.Services.AddSingleton<GarageViewModel>();
         builder.Services.AddSingleton<GaragePage>();
@@ -58,7 +65,7 @@ public static class MauiProgram
         builder.Services.AddTransient<AttachManualViewModel>();
         builder.Services.AddTransient<AttachManualPage>();
 
-        builder.Services.AddSingleton<AboutPage>();
+        builder.Services.AddTransient<AboutPage>();
 
 #if DEBUG
         builder.Logging.AddDebug();
