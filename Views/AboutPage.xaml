@@ -23,6 +23,25 @@
 
             <Border Style="{StaticResource Card}">
                 <VerticalStackLayout Spacing="10">
+                    <Label Text="Notifications" Style="{StaticResource SubHeadline}" />
+                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="4">
+                        <Label Grid.Row="0" Grid.Column="0"
+                               Text="Service reminders"
+                               VerticalOptions="Center" />
+                        <Switch Grid.Row="0" Grid.Column="1"
+                                x:Name="NotificationSwitch"
+                                IsToggled="{Binding IsNotificationEnabled}"
+                                Toggled="OnNotificationToggled"
+                                VerticalOptions="Center" />
+                        <Label Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
+                               Text="Get notified when maintenance is due soon or overdue. Reminders arrive daily at 9 AM and 7 days before date-based services."
+                               Style="{StaticResource Muted}" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="10">
                     <Label Text="What it does" Style="{StaticResource SubHeadline}" />
                     <Label Text="MotoMinder gives you a factory-style service schedule for any motorcycle in your garage. Track odometer readings, log completed work, and see exactly what's due next — from chain lube to valve clearance." />
                 </VerticalStackLayout>

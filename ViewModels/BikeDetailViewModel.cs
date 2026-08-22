@@ -13,6 +13,7 @@ public partial class BikeDetailViewModel : BaseViewModel
     private readonly MotoMinderDatabase _db;
     private readonly ScheduleService _schedule;
     private readonly ManualStorageService _manuals;
+    private readonly NotificationService _notifications;
 
     public ObservableCollection<ScheduleItem> Schedule { get; } = new();
     public ObservableCollection<ServiceLog> History { get; } = new();
@@ -54,11 +55,12 @@ public partial class BikeDetailViewModel : BaseViewModel
     public string UsageFieldLabel => UsesHours ? "Engine hours" : "Odometer (km)";
     public string BikeIconLight => Bike?.IconAsset ?? "mm_bike_naked.png";
 
-    public BikeDetailViewModel(MotoMinderDatabase db, ScheduleService schedule, ManualStorageService manuals)
+    public BikeDetailViewModel(MotoMinderDatabase db, ScheduleService schedule, ManualStorageService manuals, NotificationService notifications)
     {
         _db = db;
         _schedule = schedule;
         _manuals = manuals;
+        _notifications = notifications;
     }
 
     partial void OnBikeIdChanged(int value)
@@ -110,6 +112,8 @@ public partial class BikeDetailViewModel : BaseViewModel
             Manuals.Clear();
             foreach (var m in manuals) Manuals.Add(m);
             HasManuals = Manuals.Count > 0;
+
+            try { await _notifications.RescheduleAllAsync(); } catch { }
         }
         finally
         {

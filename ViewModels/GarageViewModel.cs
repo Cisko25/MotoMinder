@@ -11,6 +11,7 @@ public partial class GarageViewModel : BaseViewModel
 {
     private readonly MotoMinderDatabase _db;
     private readonly ScheduleService _schedule;
+    private readonly NotificationService _notifications;
 
     public ObservableCollection<GarageCardViewModel> Bikes { get; } = new();
 
@@ -26,10 +27,11 @@ public partial class GarageViewModel : BaseViewModel
     [ObservableProperty]
     private bool _hasBikes;
 
-    public GarageViewModel(MotoMinderDatabase db, ScheduleService schedule)
+    public GarageViewModel(MotoMinderDatabase db, ScheduleService schedule, NotificationService notifications)
     {
         _db = db;
         _schedule = schedule;
+        _notifications = notifications;
         Title = "Garage";
     }
 
@@ -67,6 +69,8 @@ public partial class GarageViewModel : BaseViewModel
             TotalOverdue = overdue;
             TotalDueSoon = dueSoon;
             HasBikes = TotalBikes > 0;
+
+            try { await _notifications.RescheduleAllAsync(); } catch { }
         }
         finally
         {
