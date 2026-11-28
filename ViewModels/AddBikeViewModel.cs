@@ -14,10 +14,12 @@ public partial class AddBikeViewModel : BaseViewModel
     private const string CustomModelKey = "Custom entry";
 
     private readonly MotoMinderDatabase _db;
+    private readonly NotificationService _notifications;
 
-    public AddBikeViewModel(MotoMinderDatabase db)
+    public AddBikeViewModel(MotoMinderDatabase db, NotificationService notifications)
     {
         _db = db;
+        _notifications = notifications;
         Title = "Add Motorcycle";
         Brands = new ObservableCollection<string>(MaintenanceCatalog.Brands);
         Models = new ObservableCollection<string>();
@@ -217,6 +219,8 @@ public partial class AddBikeViewModel : BaseViewModel
 
         if (isNewBike)
         {
+            _ = _notifications.NotifyBikeAddedAsync(bike);
+
             var savedBikes = await _db.GetMotorcyclesAsync();
             var savedBike = savedBikes.FirstOrDefault(b =>
                 b.Brand == bike.Brand && b.Model == bike.Model && b.Year == bike.Year);

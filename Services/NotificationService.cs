@@ -49,6 +49,43 @@ public class NotificationService
     }
 
     /// <summary>
+    /// Sends an immediate notification when a new motorcycle is added to the garage.
+    /// </summary>
+    public async Task NotifyBikeAddedAsync(Motorcycle bike)
+    {
+        if (!IsEnabled)
+            return;
+
+        try
+        {
+            await RequestPermissionAsync();
+
+            var title = "\ud83c\udfcd\ufe0f New Motorcycle Added!";
+            var description = $"{bike.DisplayName} ({bike.Year}) is ready in your garage. Maintenance schedule is active!";
+
+#if WINDOWS
+            var content = new ToastContentBuilder()
+                .AddText(title)
+                .AddText(description)
+                .GetToastContent();
+            ToastNotificationManagerCompat.CreateToastNotifier().Show(new Windows.UI.Notifications.ToastNotification(content.GetXml()));
+#else
+            var notification = new NotificationRequest
+            {
+                NotificationId = new Random().Next(50000, 99999),
+                Title = title,
+                Description = description,
+                CategoryType = NotificationCategoryType.Event
+            };
+            LocalNotificationCenter.Current.Show(notification);
+#endif
+        }
+        catch
+        {
+        }
+    }
+
+    /// <summary>
     /// Cancels all pending notifications and reschedules based on current maintenance state.
     /// </summary>
     public async Task RescheduleAllAsync()

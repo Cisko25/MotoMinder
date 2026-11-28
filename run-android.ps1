@@ -63,6 +63,12 @@ if ($Device -and $Device -match ":\d+$") {
     & $adb connect $env:ADB_WIFI_DEVICE | Out-Null
 }
 
+# Disconnect any auto-discovered mDNS duplicate entries that cause ADB client stalls
+$mdns = (& $adb devices) | Where-Object { $_ -match "_adb-tls-connect\._tcp" } | ForEach-Object { ($_ -split "\s+")[0] }
+foreach ($m in $mdns) {
+    & $adb disconnect $m | Out-Null
+}
+
 if ($List) {
     Write-Host "Attached Android devices:" -ForegroundColor Cyan
     & $adb devices
@@ -94,16 +100,11 @@ if ($Device) {
 
 Write-Host "Target device: $target" -ForegroundColor Green
 
-$msbuildTarget = if ($BuildOnly)      { "Build" }
-                 elseif ($InstallOnly) { "Install" }
-                 else                  { "Run" }
-
 $commonArgs = @(
     "build", $projectPath,
     "-f", $targetFwk,
     "-c", $Configuration,
-    "-t:$msbuildTarget",
-    "-p:AdbTarget=-s $target",
+    "-t:Build",
     "-v", "minimal"
 )
 
@@ -111,8 +112,25 @@ Write-Host "Running: dotnet $($commonArgs -join ' ')" -ForegroundColor Cyan
 & dotnet @commonArgs
 if ($LASTEXITCODE -ne 0) { throw "dotnet failed with exit code $LASTEXITCODE" }
 
-switch ($msbuildTarget) {
-    "Build"   { Write-Host "APK built. Skipping install/launch (-BuildOnly)."   -ForegroundColor Green }
-    "Install" { Write-Host "APK installed to $target. Not launched (-InstallOnly)." -ForegroundColor Green }
-    "Run"     { Write-Host "Launched MotoMinder on $target." -ForegroundColor Green }
+$apkPath = Get-ChildItem -Path (Join-Path $scriptRoot "bin\$Configuration\$targetFwk") -Recurse -Filter "*Signed.apk" |
+           Sort-Object LastWriteTime -Descending | Select-Object -First 1 -ExpandProperty FullName
+
+if (-not $apkPath) {
+    throw "Build succeeded but no signed APK found under bin\$Configuration\$targetFwk"
+}
+
+if (-not $BuildOnly) {
+    Write-Host "Installing APK to $target..." -ForegroundColor Cyan
+    & $adb -s $target install -r $apkPath
+    if ($LASTEXITCODE -ne 0) { throw "adb install failed with exit code $LASTEXITCODE" }
+
+    if (-not $InstallOnly) {
+        Write-Host "Launching MotoMinder on $target..." -ForegroundColor Cyan
+        & $adb -s $target shell monkey -p com.motominder.app -c android.intent.category.LAUNCHER 1 | Out-Null
+        Write-Host "Launched MotoMinder on $target." -ForegroundColor Green
+    } else {
+        Write-Host "APK installed to $target. Not launched (-InstallOnly)." -ForegroundColor Green
+    }
+} else {
+    Write-Host "APK built. Skipping install/launch (-BuildOnly)." -ForegroundColor Green
 }
