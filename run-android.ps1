@@ -104,7 +104,7 @@ $commonArgs = @(
     "build", $projectPath,
     "-f", $targetFwk,
     "-c", $Configuration,
-    "-t:Build",
+    "-t:PackageForAndroid",
     "-v", "minimal"
 )
 

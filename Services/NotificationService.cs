@@ -82,7 +82,49 @@ public class NotificationService
                     AutoCancel = true
                 }
             };
-            LocalNotificationCenter.Current.Show(notification);
+            await LocalNotificationCenter.Current.Show(notification);
+#endif
+        }
+        catch
+        {
+        }
+    }
+
+    /// <summary>
+    /// Sends an immediate notification when a motorcycle is deleted from the garage.
+    /// </summary>
+    public async Task NotifyBikeDeletedAsync(Motorcycle bike)
+    {
+        if (!IsEnabled)
+            return;
+
+        try
+        {
+            await RequestPermissionAsync();
+
+            var title = "\ud83d\uddd1\ufe0f Motorcycle Removed";
+            var description = $"{bike.DisplayName} ({bike.Year}) and its maintenance schedule were removed from your garage.";
+
+#if WINDOWS
+            var content = new ToastContentBuilder()
+                .AddText(title)
+                .AddText(description)
+                .GetToastContent();
+            ToastNotificationManagerCompat.CreateToastNotifier().Show(new Windows.UI.Notifications.ToastNotification(content.GetXml()));
+#else
+            var notification = new NotificationRequest
+            {
+                NotificationId = 99998,
+                Title = title,
+                Description = description,
+                CategoryType = NotificationCategoryType.Event,
+                Android = new Plugin.LocalNotification.AndroidOption.AndroidOptions
+                {
+                    Priority = Plugin.LocalNotification.AndroidOption.AndroidPriority.High,
+                    AutoCancel = true
+                }
+            };
+            await LocalNotificationCenter.Current.Show(notification);
 #endif
         }
         catch
@@ -124,9 +166,9 @@ public class NotificationService
 #if WINDOWS
         ToastNotificationManagerCompat.History.Clear();
 #else
-        // Cancel only scheduled reminder IDs (1000..2000)
+        // Cancel only scheduled reminder IDs (1000..1200)
         // Do NOT call CancelAll(), which wipes active drawer notifications like "New Motorcycle Added"
-        for (int i = 1000; i < 2000; i++)
+        for (int i = 1000; i < 1200; i++)
         {
             LocalNotificationCenter.Current.Cancel(i);
         }

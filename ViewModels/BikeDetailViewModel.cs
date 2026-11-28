@@ -288,7 +288,10 @@ public partial class BikeDetailViewModel : BaseViewModel
             $"This removes {Bike.DisplayName} and its service history.",
             "Delete", "Keep");
         if (!confirm) return;
-        await _db.DeleteMotorcycleAsync(Bike);
+
+        var bikeToDelete = Bike;
+        await _db.DeleteMotorcycleAsync(bikeToDelete);
+        _ = _notifications.NotifyBikeDeletedAsync(bikeToDelete);
         await Shell.Current.GoToAsync("..");
     }
 
