@@ -17,8 +17,6 @@ public partial class GaragePage : ContentPage
         StatBikes.Opacity = 0;
         StatOverdue.Opacity = 0;
         StatDueSoon.Opacity = 0;
-        ListStack.Opacity = 0;
-        EmptyState.Opacity = 0;
 
         SizeChanged += OnPageSizeChanged;
     }
@@ -29,10 +27,28 @@ public partial class GaragePage : ContentPage
         ApplyHeroLayoutForWidth(Width);
         await _vm.LoadCommand.ExecuteAsync(null);
 
+        // Ensure elements are visible when returning from other pages (e.g. AddBikePage)
+        if (_vm.HasBikes)
+        {
+            ListStack.Opacity = 1;
+            ListStack.TranslationY = 0;
+        }
+        else
+        {
+            EmptyState.Opacity = 1;
+            EmptyState.TranslationY = 0;
+        }
+
         if (!_entranceAnimated)
         {
             _entranceAnimated = true;
             RunEntrance();
+        }
+        else
+        {
+            StatBikes.Opacity = 1;
+            StatOverdue.Opacity = 1;
+            StatDueSoon.Opacity = 1;
         }
     }
 
@@ -46,8 +62,15 @@ public partial class GaragePage : ContentPage
         FadeInBehavior.PlayStaggered(StatBikes, duration: 420, delay: 180, offsetY: 18);
         FadeInBehavior.PlayStaggered(StatOverdue, duration: 420, delay: 270, offsetY: 18);
         FadeInBehavior.PlayStaggered(StatDueSoon, duration: 420, delay: 360, offsetY: 18);
-        FadeInBehavior.PlayStaggered(EmptyState, duration: 500, delay: 460, offsetY: 22);
-        FadeInBehavior.PlayStaggered(ListStack, duration: 500, delay: 520, offsetY: 22);
+
+        if (_vm.HasBikes)
+        {
+            FadeInBehavior.PlayStaggered(ListStack, duration: 500, delay: 460, offsetY: 22);
+        }
+        else
+        {
+            FadeInBehavior.PlayStaggered(EmptyState, duration: 500, delay: 460, offsetY: 22);
+        }
     }
 
     private enum HeroLayout { None, Compact, Medium, Wide }

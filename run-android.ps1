@@ -56,6 +56,13 @@ function Get-AttachedDevices {
     return ,$devices
 }
 
+if ($Device -and $Device -match ":\d+$") {
+    Write-Host "Connecting to wireless device $Device..." -ForegroundColor Cyan
+    & $adb connect $Device | Out-Null
+} elseif ($env:ADB_WIFI_DEVICE) {
+    & $adb connect $env:ADB_WIFI_DEVICE | Out-Null
+}
+
 if ($List) {
     Write-Host "Attached Android devices:" -ForegroundColor Cyan
     & $adb devices
@@ -97,8 +104,7 @@ $commonArgs = @(
     "-c", $Configuration,
     "-t:$msbuildTarget",
     "-p:AdbTarget=-s $target",
-    "-v", "quiet",
-    "-clp:ErrorsOnly"
+    "-v", "minimal"
 )
 
 Write-Host "Running: dotnet $($commonArgs -join ' ')" -ForegroundColor Cyan

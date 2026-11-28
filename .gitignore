@@ -1,0 +1,33 @@
+# Build results
+[Bb]in/
+[Oo]bj/
+[Tt]emp/
+[Ll]og/
+[Ll]ogs/
+Generated\ Files/
+
+# Visual Studio / VS Code
+.vs/
+.vscode/
+*.user
+*.userosscache
+*.suo
+*.userprefs
+*.sln.docstates
+*.ide/
+
+# Temporary / Lock files
+*.tmp
+*.log
+inst_user_settings.tmp
+
+# Android / Package artifacts outside bin
+*.apk
+*.aab
+*.msix
+*.appx
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini

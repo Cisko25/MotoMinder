@@ -231,8 +231,7 @@ public partial class AddBikeViewModel : BaseViewModel
 
                 if (runAssessment)
                 {
-                    await Shell.Current.GoToAsync("..");
-                    await Shell.Current.GoToAsync($"{nameof(AssessmentPage)}?bikeId={savedBike.Id}");
+                    await Shell.Current.GoToAsync($"../{nameof(AssessmentPage)}?bikeId={savedBike.Id}");
                     return;
                 }
             }
