@@ -72,10 +72,15 @@ public class NotificationService
 #else
             var notification = new NotificationRequest
             {
-                NotificationId = new Random().Next(50000, 99999),
+                NotificationId = 99999,
                 Title = title,
                 Description = description,
-                CategoryType = NotificationCategoryType.Event
+                CategoryType = NotificationCategoryType.Event,
+                Android = new Plugin.LocalNotification.AndroidOption.AndroidOptions
+                {
+                    Priority = Plugin.LocalNotification.AndroidOption.AndroidPriority.High,
+                    AutoCancel = true
+                }
             };
             LocalNotificationCenter.Current.Show(notification);
 #endif
@@ -119,7 +124,12 @@ public class NotificationService
 #if WINDOWS
         ToastNotificationManagerCompat.History.Clear();
 #else
-        LocalNotificationCenter.Current.CancelAll();
+        // Cancel only scheduled reminder IDs (1000..2000)
+        // Do NOT call CancelAll(), which wipes active drawer notifications like "New Motorcycle Added"
+        for (int i = 1000; i < 2000; i++)
+        {
+            LocalNotificationCenter.Current.Cancel(i);
+        }
 #endif
     }
 
