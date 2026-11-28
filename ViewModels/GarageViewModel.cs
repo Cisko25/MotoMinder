@@ -27,6 +27,9 @@ public partial class GarageViewModel : BaseViewModel
     [ObservableProperty]
     private bool _hasBikes;
 
+    [ObservableProperty]
+    private bool _isRefreshing;
+
     public GarageViewModel(MotoMinderDatabase db, ScheduleService schedule, NotificationService notifications)
     {
         _db = db;
@@ -36,46 +39,70 @@ public partial class GarageViewModel : BaseViewModel
     }
 
     [RelayCommand]
+    public async Task RefreshAsync()
+    {
+        try
+        {
+            await LoadDataAsync();
+        }
+        finally
+        {
+            await Task.Delay(150);
+            IsRefreshing = false;
+        }
+    }
+
+    [RelayCommand]
     public async Task LoadAsync()
     {
         if (IsBusy) return;
         try
         {
             IsBusy = true;
-            Bikes.Clear();
-
-            var bikes = await _db.GetMotorcyclesAsync();
-            int overdue = 0, dueSoon = 0;
-
-            foreach (var bike in bikes)
-            {
-                var items = await _schedule.BuildScheduleAsync(bike);
-                var bikeOverdue = items.Count(i => i.Status == ServiceStatus.Overdue);
-                var bikeDueSoon = items.Count(i => i.Status == ServiceStatus.DueSoon);
-                overdue += bikeOverdue;
-                dueSoon += bikeDueSoon;
-
-                var next = items.FirstOrDefault();
-                Bikes.Add(new GarageCardViewModel
-                {
-                    Motorcycle = bike,
-                    NextService = next,
-                    OverdueCount = bikeOverdue,
-                    DueSoonCount = bikeDueSoon
-                });
-            }
-
-            TotalBikes = bikes.Count;
-            TotalOverdue = overdue;
-            TotalDueSoon = dueSoon;
-            HasBikes = TotalBikes > 0;
-
-            try { await _notifications.RescheduleAllAsync(); } catch { }
+            await LoadDataAsync();
         }
         finally
         {
             IsBusy = false;
         }
+    }
+
+    private async Task LoadDataAsync()
+    {
+        var bikes = await _db.GetMotorcyclesAsync();
+        int overdue = 0, dueSoon = 0;
+        var cards = new List<GarageCardViewModel>();
+
+        foreach (var bike in bikes)
+        {
+            var items = await _schedule.BuildScheduleAsync(bike);
+            var bikeOverdue = items.Count(i => i.Status == ServiceStatus.Overdue);
+            var bikeDueSoon = items.Count(i => i.Status == ServiceStatus.DueSoon);
+            overdue += bikeOverdue;
+            dueSoon += bikeDueSoon;
+
+            var next = items.FirstOrDefault();
+            cards.Add(new GarageCardViewModel
+            {
+                Motorcycle = bike,
+                NextService = next,
+                OverdueCount = bikeOverdue,
+                DueSoonCount = bikeDueSoon
+            });
+        }
+
+        Bikes.Clear();
+        foreach (var card in cards)
+        {
+            Bikes.Add(card);
+        }
+
+        TotalBikes = bikes.Count;
+        TotalOverdue = overdue;
+        TotalDueSoon = dueSoon;
+        HasBikes = TotalBikes > 0;
+
+        try { await _notifications.RescheduleAllAsync(); } catch { }
     }
 
     [RelayCommand]

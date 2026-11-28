@@ -21,7 +21,7 @@
                Opacity="0.85"
                InputTransparent="True" />
 
-        <RefreshView Command="{Binding LoadCommand}" IsRefreshing="{Binding IsBusy}">
+        <RefreshView Command="{Binding RefreshCommand}" IsRefreshing="{Binding IsRefreshing}">
             <ScrollView>
                 <VerticalStackLayout Padding="16,12,16,32" Spacing="16">
 

@@ -50,6 +50,9 @@ public partial class BikeDetailViewModel : BaseViewModel
     [ObservableProperty]
     private int _newEngineHours;
 
+    [ObservableProperty]
+    private bool _isRefreshing;
+
     public bool UsesHours => Bike?.UsesHours ?? false;
     public string UsageLabel => UsesHours ? "engine hours" : "kilometers";
     public string UsageFieldLabel => UsesHours ? "Engine hours" : "Odometer (km)";
@@ -77,48 +80,68 @@ public partial class BikeDetailViewModel : BaseViewModel
     }
 
     [RelayCommand]
+    public async Task RefreshAsync()
+    {
+        try
+        {
+            await LoadDataAsync();
+        }
+        finally
+        {
+            await Task.Delay(150);
+            IsRefreshing = false;
+        }
+    }
+
+    [RelayCommand]
     public async Task LoadAsync()
     {
         if (BikeId <= 0) return;
         try
         {
             IsBusy = true;
-            Bike = await _db.GetMotorcycleAsync(BikeId);
-            if (Bike is null) return;
-
-            Title = Bike.DisplayName;
-            NewMileage = Bike.CurrentMileageKm;
-            NewEngineHours = Bike.CurrentEngineHours;
-
-            var items = await _schedule.BuildScheduleAsync(Bike);
-            Schedule.Clear();
-            foreach (var item in items) Schedule.Add(item);
-
-            OverdueCount = items.Count(i => i.Status == ServiceStatus.Overdue);
-            DueSoonCount = items.Count(i => i.Status == ServiceStatus.DueSoon);
-            OnTrackCount = items.Count(i => i.Status == ServiceStatus.OnTrack);
-
-            var logs = await _db.GetServiceLogsAsync(BikeId);
-            History.Clear();
-            foreach (var log in logs) History.Add(log);
-            HasHistory = History.Count > 0;
-
-            var reminders = await _db.GetCustomRemindersAsync(BikeId);
-            CustomReminders.Clear();
-            foreach (var r in reminders) CustomReminders.Add(r);
-            HasCustomReminders = CustomReminders.Count > 0;
-
-            var manuals = await _db.GetManualsAsync(BikeId);
-            Manuals.Clear();
-            foreach (var m in manuals) Manuals.Add(m);
-            HasManuals = Manuals.Count > 0;
-
-            try { await _notifications.RescheduleAllAsync(); } catch { }
+            await LoadDataAsync();
         }
         finally
         {
             IsBusy = false;
         }
+    }
+
+    private async Task LoadDataAsync()
+    {
+        if (BikeId <= 0) return;
+        Bike = await _db.GetMotorcycleAsync(BikeId);
+        if (Bike is null) return;
+
+        Title = Bike.DisplayName;
+        NewMileage = Bike.CurrentMileageKm;
+        NewEngineHours = Bike.CurrentEngineHours;
+
+        var items = await _schedule.BuildScheduleAsync(Bike);
+        Schedule.Clear();
+        foreach (var item in items) Schedule.Add(item);
+
+        OverdueCount = items.Count(i => i.Status == ServiceStatus.Overdue);
+        DueSoonCount = items.Count(i => i.Status == ServiceStatus.DueSoon);
+        OnTrackCount = items.Count(i => i.Status == ServiceStatus.OnTrack);
+
+        var logs = await _db.GetServiceLogsAsync(BikeId);
+        History.Clear();
+        foreach (var log in logs) History.Add(log);
+        HasHistory = History.Count > 0;
+
+        var reminders = await _db.GetCustomRemindersAsync(BikeId);
+        CustomReminders.Clear();
+        foreach (var r in reminders) CustomReminders.Add(r);
+        HasCustomReminders = CustomReminders.Count > 0;
+
+        var manuals = await _db.GetManualsAsync(BikeId);
+        Manuals.Clear();
+        foreach (var m in manuals) Manuals.Add(m);
+        HasManuals = Manuals.Count > 0;
+
+        try { await _notifications.RescheduleAllAsync(); } catch { }
     }
 
     [RelayCommand]
